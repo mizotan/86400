@@ -1,1173 +1,228 @@
 <!DOCTYPE html>
-<html lang="ja" prefix="og: https://ogp.me/ns#">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BONSAI PROJECT — 盆栽企画 Official Portal</title>
-
-  <!-- 1. 基本SEO・クローラー制御 -->
-  <meta name="description" content="BONSAI PROJECT（盆栽企画）公式ポータルサイト。「日本より AI をこめて」をテーマに、Ghost Search Camera、Halloween lucky draw、Daphne、Pi-po Ver.98、City Pop Tune、妖怪百物語 百鬼夜行、Onomatopoeia Station、タダノメモナリなどの独創的なAndroidアプリを開発・発信するクリエイティブスタジオ。">
-  <meta name="keywords" content="盆栽企画,BONSAI PROJECT,妖怪百物語,百鬼夜行,Onomatopoeia Station,オノマトペステーション,OMP,Ghost Search Camera,ゴーストサーチカメラ,Halloween lucky draw,ハロウィンくじ,Daphne,Pi-po Ver.98,City Pop Tune,タダノメモナリ,memo-nari,アプリ開発,個人開発,Androidアプリ">
-  <meta name="author" content="BONSAI PROJECT (盆栽企画)">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#000000">
-  <meta name="p:domain_verify" content="326705bf75d2779985f37d5d4c3432df"/>
-
-  <!-- 2. 正規URL・多言語アノテーション -->
-  <link rel="canonical" href="https://mizotan.github.io/bonsaiproject/">
-  <link rel="alternate" hreflang="ja" href="https://mizotan.github.io/bonsaiproject/">
-  <link rel="alternate" hreflang="en" href="https://mizotan.github.io/bonsaiproject/">
-  <link rel="alternate" hreflang="x-default" href="https://mizotan.github.io/bonsaiproject/">
-
-  <!-- 3. ファビコン（Google検索結果一覧のアイコン表示用） -->
-  <link rel="icon" type="image/png" href="rogo.png">
-  <link rel="apple-touch-icon" href="rogo.png">
-
-  <!-- 4. OGP (Open Graph Protocol) / Twitter Card -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="BONSAI PROJECT — 盆栽企画">
-  <meta property="og:title" content="BONSAI PROJECT — 盆栽企画 Official Portal">
-  <meta property="og:description" content="Experimental App Development &amp; Creative Studio — 日本より AI をこめて。盆栽企画の公式ポータルサイト。">
-  <meta property="og:url" content="https://mizotan.github.io/bonsaiproject/">
-  <meta property="og:image" content="https://mizotan.github.io/bonsaiproject/rogo.png">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="BONSAI PROJECT — 盆栽企画 Official Portal">
-  <meta name="twitter:description" content="Experimental App Development &amp; Creative Studio — 日本より AI をこめて。盆栽企画の公式ポータルサイト。">
-  <meta name="twitter:image" content="https://mizotan.github.io/bonsaiproject/rogo.png">
-
-  <!-- 5. 構造化データ (JSON-LD / Schema.org) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://mizotan.github.io/bonsaiproject/#organization",
-        "name": "BONSAI PROJECT",
-        "alternateName": "盆栽企画",
-        "url": "https://mizotan.github.io/bonsaiproject/",
-        "logo": "https://mizotan.github.io/bonsaiproject/rogo.png",
-        "email": "bonsai.project.2026@gmail.com",
-        "description": "Experimental App Development & Creative Studio — 日本より AI をこめて"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://mizotan.github.io/bonsaiproject/#website",
-        "url": "https://mizotan.github.io/bonsaiproject/",
-        "name": "BONSAI PROJECT — 盆栽企画 Official Portal",
-        "publisher": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "inLanguage": [
-          "ja",
-          "en"
-        ]
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Ghost Search Camera",
-        "alternateName": "ゴーストサーチカメラ",
-        "url": "https://mizotan.github.io/ghostsearchcamera/",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Halloween lucky draw",
-        "alternateName": "ハロウィン ラッキー ドロー",
-        "url": "https://mizotan.github.io/halloweenluckydraw/",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Daphne ~ Flowers Human",
-        "alternateName": "ダフネ ～花人",
-        "url": "https://mizotan.github.io/daphne/",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Pi-po Ver.98",
-        "alternateName": "ピポ！バージョン98",
-        "url": "https://mizotan.github.io/pipo98/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "City Pop Tune",
-        "alternateName": "シティポップ チューン",
-        "url": "https://mizotan.github.io/citypoptune/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "妖怪百物語 百鬼夜行",
-        "alternateName": "Hyakumonogatari: Night Parade of 100 Demons",
-        "url": "https://mizotan.github.io/youkai100/",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Onomatopoeia Station",
-        "alternateName": "オノマトペステーション / OMP",
-        "url": "https://mizotan.github.io/omp/",
-        "applicationCategory": "ReferenceApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "memo-nari",
-        "alternateName": "タダノメモナリ",
-        "url": "https://mizotan.github.io/tdm/",
-        "applicationCategory": "ProductivityApplication",
-        "operatingSystem": "Android",
-        "author": {
-          "@id": "https://mizotan.github.io/bonsaiproject/#organization"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      }
-    ]
-  }
-  </script>
-
+  <title>86400 Chronos — 24-Hour Hourglass Clock | Bonsai Project</title>
+  <meta name="description" content="86400 Chronos is a minimalist 24-hour hourglass desk clock for Android. One grain. One second. Crafted by Bonsai Project.">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #000000;
+      --text: #eceae4;
+      --muted: #9a9890;
+      --gold: #d8be8a;
+      --hairline: rgba(216, 190, 138, 0.24);
+      --hairline-dim: rgba(255, 255, 255, 0.10);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      min-height: 100vh;
-      background-color: #000000;
-      background-image: url("01.png");
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: cover;
-      background-attachment: fixed;
-      color: #00FF00;
-      font-family: "Courier New", Courier, "Segoe UI", "Hiragino Sans", "Noto Sans JP", monospace, sans-serif;
-      line-height: 1.75;
-      font-size: 14px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
-
-    /* ベクタースキャン風スクロールバー（ページ全体＆共通） */
-    ::-webkit-scrollbar {
-      width: 8px;
-      background: #000000;
-    }
-    ::-webkit-scrollbar-track {
-      background: #000000;
-      border-left: 1px solid rgba(0, 255, 0, 0.2);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #008800;
-      border-radius: 4px;
-      box-shadow: 0 0 6px rgba(0, 255, 0, 0.6);
-      border: 1px solid #00FF00;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #00FF00;
-      box-shadow: 0 0 10px rgba(0, 255, 0, 0.9);
-    }
-
-    /* 中央配置ラップ */
     .wrap {
-      max-width: 680px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 64px 24px 56px;
     }
-
-    /* ロゴ配置エリア */
-    .brand-header {
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+    }
+    .top-bar a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .top-bar a:hover { color: var(--gold); }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.20em;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+    header {
       text-align: center;
-      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .brand-logo {
-      width: 140px;
-      height: 140px;
-      max-width: 100%;
-      object-fit: contain;
-      display: inline-block;
-      box-shadow: 0 0 16px rgba(0, 255, 0, 0.15);
-      border-radius: 4px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    h1 {
+      font-weight: 400;
+      font-size: clamp(28px, 7vw, 40px);
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      margin-bottom: 12px;
     }
-    .brand-logo:hover {
-      transform: scale(1.02);
-      box-shadow: 0 0 24px rgba(0, 255, 0, 0.35);
+    .tagline {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.30em;
+      text-indent: 0.30em;
+      color: var(--gold);
+      text-transform: uppercase;
     }
-    .brand-title {
-      font-size: 1.2rem;
-      letter-spacing: 0.15em;
-      margin-top: 18px;
-      text-shadow: 0 0 8px rgba(0, 255, 0, 0.6);
-    }
-    .brand-desc {
-      font-size: 12px;
-      color: #00cc33;
-      margin-top: 6px;
-    }
-
-    /* 各セクション */
     section {
-      margin-top: 48px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--hairline-dim);
     }
     h2 {
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #00FF00;
-      margin-bottom: 20px;
-      text-shadow: 0 0 6px rgba(0, 255, 0, 0.5);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
-
-    /* アプリ紹介エリア（テキスト構成） */
-    .app-card {
-      border: 1px solid rgba(0, 255, 0, 0.35);
-      border-radius: 8px;
-      padding: 20px;
-      background: rgba(0, 25, 0, 0.3);
-      box-shadow: 0 0 8px rgba(0, 255, 0, 0.1);
-      margin-bottom: 20px;
+    p {
+      font-size: 14px;
+      color: rgba(236, 234, 228, 0.84);
+      margin-bottom: 12px;
     }
-    .app-card h3 {
-      font-size: 1.1rem;
-      color: #00FF00;
-      margin-bottom: 8px;
-      text-shadow: 0 0 6px rgba(0, 255, 0, 0.6);
-    }
-    .app-card h3 a,
-    .app-card h3 a:visited {
-      color: inherit;
-      text-decoration: none;
-      transition: text-shadow 0.15s ease;
-    }
-    .app-card h3 a:hover,
-    .app-card h3 a:focus-visible {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-shadow: 0 0 12px rgba(0, 255, 0, 0.95);
-    }
-    .app-card p {
-      font-size: 13px;
-      color: #00cc33;
-      margin-bottom: 14px;
-    }
-    .app-card p.en-sub {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #00aa22;
-      line-height: 1.5;
-    }
-
-    /* カード内アクション・ステータス行 */
-    .card-actions {
-      margin-top: 16px;
+    p:last-child { margin-bottom: 0; }
+    ul {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
+      font-size: 13.5px;
+      color: rgba(236, 234, 228, 0.84);
     }
-    .badge-status {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      border: 1px dashed rgba(0, 255, 0, 0.6);
-      padding: 5px 10px;
-      border-radius: 4px;
-      color: #00cc33;
-      background: #000000;
-    }
-    .card-link-btn {
-      color: #00FF00;
-      text-decoration: none;
-      border: 1px solid #00FF00;
-      padding: 5px 12px;
-      display: inline-block;
-      border-radius: 4px;
-      font-size: 12px;
-      background: #000000;
-      box-shadow: 0 0 6px rgba(0, 255, 0, 0.3);
-      transition: background 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card-link-btn:hover, .card-link-btn:active {
-      background: #002b00;
-      box-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
-    }
-
-    /* リーガル・外部リンク */
-    .links-list {
-      list-style: none;
-    }
-    .links-list li {
-      margin-bottom: 12px;
-    }
-    .link-btn {
-      color: #00FF00;
-      text-decoration: none;
-      border: 1px solid #00FF00;
-      padding: 8px 14px;
-      display: inline-block;
-      border-radius: 6px;
-      font-size: 13px;
-      background: #000000;
-      box-shadow: 0 0 4px rgba(0, 255, 0, 0.3);
-      transition: background 0.15s ease, box-shadow 0.15s ease;
-    }
-    .link-btn:hover, .link-btn:active {
-      background: #002b00;
-      box-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
-    }
-
-    /* LATEST UPDATES（10行表示・緑スクロールバー付きボックス） */
-    .updates-box {
-      border: 1px solid rgba(0, 255, 0, 0.35);
-      border-radius: 8px;
-      padding: 14px 18px;
-      background: rgba(0, 25, 0, 0.3);
-      box-shadow: 0 0 8px rgba(0, 255, 0, 0.1);
-      font-size: 13px;
-      line-height: 1.75;
-      height: 256px;
-      overflow-y: scroll;
-      scrollbar-width: thin;
-      scrollbar-color: #00cc00 #001100;
-    }
-    .updates-box::-webkit-scrollbar {
-      width: 10px;
-    }
-    .updates-box::-webkit-scrollbar-track {
-      background: rgba(0, 20, 0, 0.8);
-      border-left: 1px solid rgba(0, 255, 0, 0.25);
-      border-radius: 0 8px 8px 0;
-    }
-    .updates-box::-webkit-scrollbar-thumb {
-      background: #00aa00;
-      border: 1px solid #00FF00;
-      border-radius: 4px;
-      box-shadow: 0 0 6px rgba(0, 255, 0, 0.7);
-    }
-    .updates-box::-webkit-scrollbar-thumb:hover {
-      background: #00FF00;
-      box-shadow: 0 0 12px rgba(0, 255, 0, 1);
-    }
-
-    .updates-list {
-      list-style: none;
-    }
-    .updates-list li {
-      color: #00cc33;
-      border-bottom: 1px dashed rgba(0, 255, 0, 0.15);
-    }
-    .updates-list li:last-child {
-      border-bottom: none;
-    }
-    .update-date {
-      color: #00FF00;
-      font-weight: bold;
+    ul li::before {
+      content: "—";
+      color: var(--gold);
       margin-right: 10px;
-      text-shadow: 0 0 4px rgba(0, 255, 0, 0.5);
     }
-
-    /* 連絡先 */
-    .contact-info {
-      font-size: 13px;
-      color: #00FF00;
-      padding: 12px 16px;
-      border: 1px dashed rgba(0, 255, 0, 0.4);
-      border-radius: 6px;
-      display: inline-block;
-    }
-
-    /* 先行モニター募集＆公開の流れセクション（ダークテーマ調に調整） */
-    .monitor-invite-section, .app-process-section {
-      margin-top: 40px;
-    }
-    .monitor-card, .process-card {
-      background: rgba(0, 25, 0, 0.4);
-      border: 1px solid rgba(0, 255, 0, 0.35);
-      border-radius: 8px;
-      padding: 24px;
-      box-shadow: 0 0 8px rgba(0, 255, 0, 0.1);
-      color: #00cc33;
-    }
-    .monitor-card h2, .process-card h3 {
-      font-size: 1.1rem;
-      color: #00FF00;
-      margin-bottom: 12px;
-      text-align: center;
-      border-bottom: none;
-      text-shadow: 0 0 6px rgba(0, 255, 0, 0.6);
-    }
-    .monitor-lead, .process-lead {
-      font-size: 0.9rem;
-      color: #00cc33;
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-    .monitor-sub {
-      font-size: 0.85rem;
-      color: #00aa22;
-      margin-bottom: 20px;
-    }
-    .monitor-steps {
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(0, 255, 0, 0.25);
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 20px;
-    }
-    .step-item {
-      display: flex;
-      align-items: center;
-      font-size: 0.85rem;
-      color: #00cc33;
-      margin-bottom: 10px;
-    }
-    .step-item:last-child {
-      margin-bottom: 0;
-    }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      background: #008800;
-      color: #fff;
-      border-radius: 50%;
-      font-size: 0.8rem;
-      font-weight: bold;
-      margin-right: 10px;
-      flex-shrink: 0;
-      border: 1px solid #00FF00;
-    }
-    .monitor-action {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .monitor-btn {
-      display: inline-block;
-      background: #000000;
-      color: #00FF00;
-      font-weight: bold;
-      padding: 14px 24px;
-      border-radius: 30px;
-      text-decoration: none;
-      border: 1px solid #00FF00;
-      box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
-      transition: background 0.2s, transform 0.1s;
-      font-size: 0.95rem;
-    }
-    .monitor-btn:hover {
-      background: #002b00;
-      box-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
-      transform: translateY(-1px);
-    }
-    .monitor-note {
-      font-size: 0.75rem;
-      color: #00aa22;
-      text-align: center;
-      margin: 0;
-    }
-
-    /* フローチャート図式 */
-    .process-steps-flow {
+    .links {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 15px;
     }
-    .flow-step {
+    .links a {
       display: flex;
-      align-items: flex-start;
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(0, 255, 0, 0.25);
-      border-radius: 8px;
-      padding: 12px 15px;
-    }
-    .highlight-step {
-      background: rgba(0, 40, 0, 0.6);
-      border-color: #00FF00;
-      box-shadow: 0 0 8px rgba(0, 255, 0, 0.2);
-    }
-    .flow-badge {
-      background: #004400;
-      color: #00FF00;
-      font-size: 0.7rem;
-      font-weight: bold;
-      padding: 4px 8px;
-      border-radius: 4px;
-      margin-right: 12px;
-      flex-shrink: 0;
-      border: 1px solid rgba(0, 255, 0, 0.4);
-    }
-    .highlight-step .flow-badge {
-      background: #008800;
-      color: #fff;
-    }
-    .flow-content h4 {
-      font-size: 0.9rem;
-      color: #00FF00;
-      margin: 0 0 4px 0;
-    }
-    .flow-content p {
-      font-size: 0.8rem;
-      color: #00cc33;
-      margin: 0;
-      line-height: 1.4;
-    }
-    .flow-arrow {
-      text-align: center;
-      color: #008800;
-      font-size: 0.8rem;
-      margin: 2px 0;
-    }
-    .process-footer-note {
-      font-size: 0.8rem;
-      color: #00aa22;
-      text-align: center;
-      margin-top: 20px;
-      margin-bottom: 0;
-      line-height: 1.5;
-    }
-
-    /* フッター */
-    footer {
-      margin-top: 60px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(0, 255, 0, 0.2);
-      font-size: 11px;
-      text-align: center;
-      color: #008800;
-      letter-spacing: 0.05em;
-    }
-
-    /* アプリ一覧の共通案内 */
-    .apps-guide-note {
-      font-size: 12px;
-      color: #00cc33;
-      background: rgba(0, 25, 0, 0.35);
-      border-left: 3px solid #00FF00;
-      padding: 10px 14px;
-      border-radius: 0 6px 6px 0;
-      margin-bottom: 20px;
-      line-height: 1.6;
-    }
-
-    /* カード内2ステップ（すっきり型） */
-    .card-test-flow {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(0, 255, 0, 0.25);
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-    .card-test-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-    }
-    .card-link-btn-sub {
-      color: #00cc33;
+      align-items: center;
+      padding: 14px 2px;
+      border-bottom: 1px solid var(--hairline-dim);
+      color: var(--text);
       text-decoration: none;
-      border: 1px dashed rgba(0, 255, 0, 0.65);
-      padding: 7px 12px;
-      display: inline-block;
-      border-radius: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 12px;
-      background: rgba(0, 0, 0, 0.75);
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .card-link-btn-sub:hover, .card-link-btn-sub:active {
-      background: #002200;
-      color: #00FF00;
-      border-color: #00FF00;
-    }
-    .card-link-btn-primary {
-      color: #00FF00;
-      text-decoration: none;
-      border: 1px solid #00FF00;
-      padding: 9px 14px;
-      display: inline-block;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: bold;
-      background: #001a00;
-      box-shadow: 0 0 8px rgba(0, 255, 0, 0.35);
-      transition: background 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card-link-btn-primary:hover, .card-link-btn-primary:active {
-      background: #003300;
-      box-shadow: 0 0 14px rgba(0, 255, 0, 0.8);
-    }
-    .card-test-qr {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-      gap: 4px;
-    }
-    .card-test-qr img {
-      width: 100px;
-      height: 100px;
-      border-radius: 4px;
-      border: 1px solid rgba(0, 255, 0, 0.35);
-      background: #ffffff;
-      padding: 3px;
-    }
-    .card-test-qr-label {
-      font-size: 10px;
-      color: #00aa22;
-      letter-spacing: 0.03em;
-    }
-
-    /* 先行モニター募集のQRコードエリア */
-    .monitor-qr-wrap {
-      margin: 14px auto 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .monitor-qr {
-      width: 120px;
-      height: 120px;
-      border-radius: 6px;
-      border: 1px solid rgba(0, 255, 0, 0.5);
-      background: #ffffff;
-      padding: 4px;
-      box-shadow: 0 0 10px rgba(0, 255, 0, 0.25);
-    }
-    .monitor-qr-label {
+    .links a:last-child { border-bottom: none; }
+    .links a:hover { color: var(--gold); }
+    .links span.arrow { color: var(--gold); }
+    footer {
+      text-align: center;
+      padding-top: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 11px;
-      color: #00aa22;
+      letter-spacing: 0.18em;
+      color: var(--muted);
     }
-
-    /* スマホ閲覧最適化 */
-    @media (max-width: 768px) {
-      html, body {
-        background-attachment: scroll;
-      }
-      .wrap {
-        padding: 28px 14px 64px;
-      }
-      .monitor-btn {
-        display: block;
-        width: 100%;
-        padding: 13px 16px;
-        font-size: 0.9rem;
-      }
+    footer p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    @media (max-width: 540px) {
-      .card-test-flow {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .card-link-btn-sub,
-      .card-link-btn-primary {
-        text-align: center;
-        width: 100%;
-      }
-      .card-test-qr {
-        margin-top: 4px;
-      }
-      .card-test-qr img {
-        width: 96px;
-        height: 96px;
-      }
-    }
+    [data-lang="ja"] { display: none; }
+    html.is-ja [data-lang="en"] { display: none; }
+    html.is-ja [data-lang="ja"] { display: block; }
+    html.is-ja span[data-lang="ja"] { display: inline; }
   </style>
 </head>
 <body>
-  <main class="wrap">
+  <div class="wrap">
+    <nav class="top-bar">
+      <a href="https://mizotan.github.io/bonsaiproject/">← Bonsai Project</a>
+      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">JP</button>
+    </nav>
 
-    <!-- ブランドヘッダー＆ロゴ -->
-    <header class="brand-header">
-      <img src="rogo.png" alt="盆栽企画 presents (BONSAI PROJECT)" width="140" height="140" class="brand-logo">
-      <h1 class="brand-title">BONSAI PROJECT</h1>
-      <p class="brand-desc" lang="en">Experimental App Development &amp; Creative Studio</p>
-      <p class="brand-desc">日本より AI をこめて</p>
+    <header>
+      <h1>86400 Chronos</h1>
+      <div class="tagline" data-lang="en">One Grain. One Second.</div>
+      <div class="tagline" data-lang="ja">一粒、一秒。</div>
     </header>
 
-    <!-- 専門用語ゼロの先行モニター募集セクション -->
-    <section class="monitor-invite-section">
-      <div class="monitor-card">
-        <h2>📱 新作アプリの先行モニターのお願い</h2>
-        <p class="monitor-lead">
-          いつもありがとうございます！<br>
-          こっそり新しいスマホアプリを作ってみたので、一般公開する前に「ちゃんと動くか」「変なところがないか」をこっそり触って確かめてもらえる優しい人を募集しています。
-        </p>
-        <p class="monitor-sub">
-          専門知識は一切いりません。普段どおりスマホで触って遊んでいただくだけで大助かりです！
-        </p>
-
-        <div class="monitor-steps">
-          <div class="step-item">
-            <span class="step-num">1</span>
-            <span>下のボタンから「先行プレイに登録（初回のみ / Googleグループへ登録）」する</span>
-          </div>
-          <div class="step-item">
-            <span class="step-num">2</span>
-            <span>各アプリ欄の「② 登録後DL」からアプリをダウンロードして遊んでみる</span>
-          </div>
-        </div>
-
-        <div class="monitor-action">
-          <a href="https://groups.google.com/g/bonsaiproject2026/" class="monitor-btn" target="_blank" rel="noopener noreferrer">
-            👉 先行プレイに登録（初回のみ / Googleグループへ登録）
-          </a>
-        </div>
-        <div class="monitor-qr-wrap">
-          <img src="qr_bonsaiproject2026.png" alt="先行プレイ登録（Googleグループ）スマホ用QRコード" class="monitor-qr" onerror="this.parentElement.style.display='none';">
-          <span class="monitor-qr-label">PCでご覧の方はこちら（初回のみ・スマホ用QR）</span>
-        </div>
-        <p class="monitor-note">※Googleアカウントでログインして参加する無料・いつでも退会できる仕組みです。</p>
+    <section>
+      <h2>Overview</h2>
+      <div data-lang="en">
+        <p>86400 Chronos is a minimalist 24-hour hourglass desk clock for Android. Each day holds 86,400 seconds—visualized as quiet, falling grains on a pure OLED black canvas.</p>
+        <p>Designed for always-on interior use, it combines customizable sand materials, crystal vessel forms, midnight flip choreography, an hourglass timer, and free layout positioning.</p>
+      </div>
+      <div data-lang="ja">
+        <p>86400 Chronos は、1日＝86,400秒を一粒一秒の砂として静かに刻む、Android 向けのミニマルな24時間砂時計デスククロックです。</p>
+        <p>純黒 OLED に映える常時点灯インテリア設計をベースに、砂素材・ガラス造形・0時の自動反転演出・砂時計タイマー・自由レイアウト調整を備えています。</p>
       </div>
     </section>
 
-    <!-- アプリ作成から一般公開までの流れを示すセクション -->
-    <section class="app-process-section">
-      <div class="process-card">
-        <h3>🗺️ アプリがお店（Google Play）に並ぶまでの道のり</h3>
-        <p class="process-lead">
-          個人でアプリを作っていると、「新しいアプリを一般公開する前におかしなところがないか、実際にみんなのスマホで試してもらう期間（テスト期間）」がどうしてもルールとして必要になります。<br>
-          皆さんに協力していただくのは、この大切な準備期間のひとコマです！
-        </p>
-
-        <div class="process-steps-flow">
-          <div class="flow-step">
-            <div class="flow-badge">STEP 1</div>
-            <div class="flow-content">
-              <h4>🔨 アプリを作る</h4>
-              <p>個人でこつこつとプログラムを書いて、画面を作っています。</p>
-            </div>
-          </div>
-
-          <div class="flow-arrow">▼</div>
-
-          <div class="flow-step highlight-step">
-            <div class="flow-badge">STEP 2</div>
-            <div class="flow-content">
-              <h4>🤝 先行モニター期間（いまココ！）</h4>
-              <p>一般公開する前に、あなたのスマホで実際に動くか確認させてもらう大切な期間です。</p>
-            </div>
-          </div>
-
-          <div class="flow-arrow">▼</div>
-
-          <div class="flow-step">
-            <div class="flow-badge">STEP 3</div>
-            <div class="flow-content">
-              <h4>✨ 一般公開！</h4>
-              <p>ストアに並んで、誰でも自由にダウンロードできるようになります。</p>
-            </div>
-          </div>
-        </div>
-
-        <p class="process-footer-note">
-          「なんだか裏で難しいことをしているわけじゃなくて、リリース前の準備なんだな」と安心して気軽に参加していただけたら嬉しいです！
-        </p>
-      </div>
-    </section>
-
-    <!-- プロダクト・アプリ一覧 -->
-    <section id="applications" aria-labelledby="heading-apps">
-      <h2 id="heading-apps">Made in Japan APPLICATIONS</h2>
-      <p class="apps-guide-note">
-        ※ 各アプリを試すには、まず「① 先行プレイに登録（初回のみ）」を完了してください。「② 登録後DL」を開いたら、初回は画面内の「テスターになる」をタップしてダウンロードへ進めます。
-      </p>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/ghostsearchcamera/">Ghost Search Camera - ゴーストサーチカメラ</a></h3>
-        <p>
-          スマートフォン越しに日常の空間ノイズや微細な輝度変化を独自アルゴリズムでリアルタイム解析し、異界の兆候（異常値）を可視化するオカルト・ジョークカメラアプリケーション。<br>
-          九字切りオーバーレイ演出搭載。
-        </p>
-        <p class="en-sub" lang="en">
-          An experimental occult joke camera app visualizing unseen sensor anomalies in real time. Featuring a cyber Kuji-Kiri grid overlay.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/ghostsearchcamera/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/jp.bonsai.ghostsearchcamera" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_gsc9.png" alt="Ghost Search Camera 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/halloweenluckydraw/">Halloween lucky draw - ハロウィン ラッキー ドロー</a></h3>
-        <p>
-          トリック・オア・トリート！タップひとつで「お菓子(あたり？)」&amp;「いたずら(チャレンジ!?)」。遊び心を忘れない出来る人へのハロウィンおみくじアプリ。<br>
-          内容カスタマイズ・ON/OFF調整機能搭載。
-        </p>
-        <p class="en-sub" lang="en">
-          A customizable trick-or-treat interactive lucky draw application for family parties and Halloween events.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/halloweenluckydraw/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/jp.bonsai.halloweenluckydraw" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_hld.png" alt="Halloween lucky draw 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/daphne/">Daphne ~ Flowers Human - ダフネ ～花人</a></h3>
-        <p>
-          時間に紛れて消えてゆく、秘め事。ビジュアルアプリ 開発中
-        </p>
-        <p class="en-sub" lang="en">
-          Inscription Gone before the morning comes.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/daphne/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/com.bonsaiproject.daphne" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_daphne.png" alt="Daphne ~ Flowers Human 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/pipo98/">Pi-po Ver.98 - ピポ！バージョン98</a></h3>
-        <p>
-          30秒でプレイ、1分後には作曲家。<br>
-          ピコピコサウンドを誰でも簡単に作れちゃう！8bit Enjoy Playアプリ 開発中
-        </p>
-        <p class="en-sub" lang="en">
-          Touch, Beep, Groove. Handheld 8-Bit Chiptune Studio.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/pipo98/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/com.bonsai.pipo98" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_pipo98.png" alt="Pi-po Ver.98 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/citypoptune/">City Pop Tune - シティポップ チューン</a></h3>
-        <p>
-          あの頃、80年代の日本で流れていた音楽<br>
-          シティポップを簡単に作っちゃおう。ナウでヤングなアプリ 開発中
-        </p>
-        <p class="en-sub" lang="en">
-          Nostalgia for the 80s Japan you never knew. One-Tap City Pop Maker.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/citypoptune/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/com.bonsai.cpt" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_cpt.png" alt="City Pop Tune 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/youkai100/">妖怪百物語 百鬼夜行 - Hyakumonogatari: Night Parade of 100 Demons</a></h3>
-        <p>
-          日本の古文献・民間伝承に基づく怪談を一話ずつ縦書きで読み進め、百本のろうそくを吹き消していく百物語儀式アプリ。<br>
-          トラディショナルな墨絵妖怪図鑑搭載。すべての灯が消えると起こる「怪異」とは…
-        </p>
-        <p class="en-sub" lang="en">
-          An interactive Japanese "Hyakumonogatari" folklore ritual app. A quiet mystery awaits in the dark—gone before the morning comes.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/youkai100/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/com.bonsai.y100" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_y100.png" alt="妖怪百物語 百鬼夜行 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/omp/">Onomatopoeia Station - オノマトペステーション</a></h3>
-        <p>
-          日本のオノマトペ500語以上をオフラインで紐解く多言語翻訳アプリ。<br>
-          音声・テキスト検索、音と振動による体感、CRTオシロスコープ波形表示、全40言語オンデバイス翻訳対応。
-        </p>
-        <p class="en-sub" lang="en">
-          Offline multilingual Japanese onomatopoeia translator with 500+ words across 7 categories, 40 languages, voice search, sound &amp; haptic feel, and CRT oscilloscope.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/omp/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/com.bonsai.omp" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_omp.png" alt="Onomatopoeia Station 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="app-card">
-        <h3><a href="https://mizotan.github.io/tdm/">タダノメモナリ - memo-nari</a></h3>
-        <p>
-          開く、書く、保存、閉じる。広告なし・完全オフラインの超シンプル1枚メモ帳。<br>
-          アカウント登録不要・データ収集ゼロ。書くことだけに集中できるミニマル設計。
-        </p>
-        <p class="en-sub" lang="en">
-          Open, write, save, close. An ultra-simple single-page offline notepad with no ads, no accounts, and zero data collection.
-        </p>
-        <div class="card-actions">
-          <a class="card-link-btn" href="https://mizotan.github.io/tdm/">
-            Official Page (公式HP) →
-          </a>
-          <span class="badge-status">先行テスト中（クローズドテスト）</span>
-        </div>
-        <div class="card-test-flow">
-          <div class="card-test-buttons">
-            <a class="card-link-btn-sub" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer">
-              ① 先行プレイに登録（初回のみ / Googleグループへ登録）
-            </a>
-            <a class="card-link-btn-primary" href="https://play.google.com/apps/testing/com.bonsai.tdm" target="_blank" rel="noopener noreferrer">
-              ② 登録後DL（テスト参加＆ダウンロード） →
-            </a>
-          </div>
-          <div class="card-test-qr">
-            <img src="qr_tdm.png" alt="タダノメモナリ 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
-            <span class="card-test-qr-label">② 登録後DL用QR</span>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- リーガル・ドキュメント -->
-    <section id="legal" aria-labelledby="heading-legal">
-      <h2 id="heading-legal">Legal Policies by Language</h2>
-      <ul class="links-list">
-        <li>
-          <a class="link-btn" href="https://mizotan.github.io/privacypolicy/">
-            🌐 Privacy Policy (多言語プライバシーポリシー一覧) →
-          </a>
-        </li>
-        <li>
-          <a class="link-btn" href="https://mizotan.github.io/terms/">
-            🌐 Terms of Service (多言語利用規約一覧) →
-          </a>
-        </li>
+    <section>
+      <h2>Features</h2>
+      <ul data-lang="en">
+        <li>24-hour real-time hourglass synchronized to 86,400 seconds per day</li>
+        <li>Pure OLED black display with always-on care and subtle pixel-shift protection</li>
+        <li>7 sand materials, 4 crystal forms, and 8 ambient backgrounds</li>
+        <li>Midnight 0:00 mechanical flip choreography &amp; dedicated Hourglass Timer</li>
+        <li>Free Layout drag &amp; pinch-to-resize for both hourglass and clock typography</li>
+      </ul>
+      <ul data-lang="ja">
+        <li>1日86,400秒と完全同期するリアルタイム24時間砂時計</li>
+        <li>純黒OLEDに最適化した常時点灯と焼き付き軽減ケア機能</li>
+        <li>7種類の砂素材・4種類のガラス造形・8種類の背景テーマ</li>
+        <li>午前0時の反転演出と専用砂時計タイマーモード</li>
+        <li>砂時計と文字を自由に配置・サイズ変更できるフリーレイアウト</li>
       </ul>
     </section>
 
-    <!-- 最新情報（10行表示・スクロールボックス） -->
-    <section id="updates" aria-labelledby="heading-updates">
-      <h2 id="heading-updates">LATEST UPDATES</h2>
-      <div class="updates-box" tabindex="0" aria-label="更新履歴">
-        <ul class="updates-list">
-          <li><span class="update-date">[2026.11.26]</span>「タダノメモナリ / memo-nari」公式紹介ページ・クローズドテストのリンクを公開しました。</li>
-          <li><span class="update-date">[2026.11.24]</span>「Onomatopoeia Station / オノマトペステーション」公式紹介ページ・クローズドテストのリンクを公開しました。</li>
-          <li><span class="update-date">[2026.11.16]</span>「妖怪百物語 百鬼夜行」クローズドテストのリンクを公開しました。</li>
-          <li><span class="update-date">[2026.11.15]</span>「妖怪百物語 百鬼夜行」公式紹介ページを公開しました。</li>
-          <li><span class="update-date">[2026.11.14]</span>「City Pop Tune」クローズドテストのリンクを公開しました。</li>
-          <li><span class="update-date">[2026.11.06]</span>「アプリテスター用リンク」を公開しました。</li>
-          <li><span class="update-date">[2026.11.06]</span>「City Pop Tune」公式紹介ページを公開しました。</li>
-          <li><span class="update-date">[2026.10.31]</span>Legal Policies by Languageページの改訂版を公開しました。</li>
-          <li><span class="update-date">[2026.10.31]</span>「Pi-po Ver.98」公式紹介ページを公開しました。</li>
-          <li><span class="update-date">[2026.10.16]</span>「Daphne」公式紹介ページを公開しました。</li>
-          <li><span class="update-date">[2026.10.15]</span>公式ポータルサイトの背景ビジュアル＆UIをアップデートしました。</li>
-          <li><span class="update-date">[2026.10.12]</span>「Halloween lucky draw」Google Play ストア公開準備を完了しました。</li>
-          <li><span class="update-date">[2026.10.08]</span>「Halloween lucky draw」公式紹介ページを公開しました。</li>
-          <li><span class="update-date">[2026.10.05]</span>「Ghost Search Camera」Google Play ストア審査手続きを開始しました。</li>
-          <li><span class="update-date">[2026.10.01]</span>「Ghost Search Camera」九字切りオーバーレイ演出および多言語対応を強化しました。</li>
-          <li><span class="update-date">[2026.09.28]</span>「Ghost Search Camera」公式紹介ページを公開しました。</li>
-          <li><span class="update-date">[2026.09.25]</span>多言語対応プライバシーポリシーポータル（Privacy Policy）を開設しました。</li>
-          <li><span class="update-date">[2026.09.20]</span>「Halloween lucky draw」カスタムくじ編集機能のベータテストを実施しました。</li>
-          <li><span class="update-date">[2026.09.15]</span>「Ghost Search Camera」リアルタイム輝度解析アルゴリズムの最適化を完了しました。</li>
-          <li><span class="update-date">[2026.09.10]</span>BONSAI PROJECT（盆栽企画）公式ポータルサイトをオープンしました。</li>
-          <li><span class="update-date">[2026.09.05]</span>公式ブランドロゴおよびサイバーグリーン・デザインシステムを策定しました。</li>
-          <li><span class="update-date">[2026.09.01]</span>BONSAI PROJECT（盆栽企画）としてのアプリ開発プロジェクトを始動しました。</li>
-        </ul>
+    <section>
+      <h2>Official Links</h2>
+      <div class="links">
+        <a href="https://mizotan.github.io/privacypolicy/" target="_blank" rel="noopener noreferrer">
+          <span>Privacy Policy</span><span class="arrow">↗</span>
+        </a>
+        <a href="https://mizotan.github.io/terms/" target="_blank" rel="noopener noreferrer">
+          <span>Terms of Service</span><span class="arrow">↗</span>
+        </a>
+        <a href="https://mizotan.github.io/bonsaiproject/" target="_blank" rel="noopener noreferrer">
+          <span>Bonsai Project Portal</span><span class="arrow">↗</span>
+        </a>
+        <a href="mailto:bonsai.project.2026@gmail.com">
+          <span>Contact — bonsai.project.2026@gmail.com</span><span class="arrow">↗</span>
+        </a>
       </div>
     </section>
 
-    <!-- 連絡先 -->
-    <section id="contact" aria-labelledby="heading-contact">
-      <h2 id="heading-contact">CONTACT</h2>
-      <div class="contact-info">
-        Inquiries / Contact: bonsai.project.2026@gmail.com
-      </div>
-    </section>
-
-    <!-- フッター -->
     <footer>
-      <br>
-      作成中のAndroidアプリの先行モニターにご協力いただきありがとうございます！<br>
-      多くのアプリは無料アプリ（広告支援型）として提供しています（※「タダノメモナリ」など一部アプリは広告なし・完全オフラインでデータ収集を行いません）。<br>
-      一部アプリでは、広告非表示や追加機能解放などの買い切り型アプリ内課金（Google Play決済・定期課金や自動更新なし）を提供しています。<br>
-      広告対応アプリ内では、広告配信および効果測定を目的として端末の広告ID（AAID）を自動的に収集・利用することがあります。<br>
-      <br>
-      <span class="en-sub" lang="en">
-        Most apps are free (ad-supported; some apps such as memo-nari are completely ad-free and offline with zero data collection). Selected apps also offer optional one-time, non-consumable in-app purchases (such as ad removal or feature unlocks, processed via Google Play Billing with no recurring subscriptions or automatic renewals). Within ad-supported apps, your device's Advertising ID (AAID) may be automatically collected and used to deliver relevant ads and measure their performance.<br>
-      </span>
-      <br>
-      bonsai.project.2026@gmail.com
+      <p>盆栽企画 · BONSAI PROJECT</p>
+      <p>© 2026 Bonsai Project. All Rights Reserved.</p>
     </footer>
+  </div>
 
-  </main>
+  <script>
+    (function () {
+      var btn = document.getElementById("langToggle");
+      var root = document.documentElement;
+      if (navigator.language && navigator.language.toLowerCase().indexOf("ja") === 0) {
+        root.classList.add("is-ja");
+        btn.textContent = "EN";
+      }
+      btn.addEventListener("click", function () {
+        var isJa = root.classList.toggle("is-ja");
+        btn.textContent = isJa ? "EN" : "JP";
+      });
+    })();
+  </script>
 </body>
 </html>
