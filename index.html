@@ -595,76 +595,6 @@
       color: var(--subtle);
     }
 
-    /* Fullscreen Live Real-Engine Hourglass Overlay */
-    .live-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: #040507;
-      display: none;
-      flex-direction: column;
-    }
-    .live-modal.open { display: flex; }
-    .live-modal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 28px;
-      border-bottom: 1px solid var(--gold-hair);
-    }
-    .live-modal-title {
-      font-family: var(--font-display);
-      font-size: 13px;
-      letter-spacing: 0.28em;
-      color: var(--gold);
-    }
-    .live-modal-close {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--ivory);
-      font-size: 12px;
-      letter-spacing: 0.24em;
-      cursor: pointer;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--gold-dim);
-    }
-    .live-modal-close:hover { color: var(--gold); }
-    .live-canvas-host {
-      flex: 1;
-      position: relative;
-      min-height: 300px;
-    }
-    #liveHourglass {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .live-modal-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 16px 20px 24px;
-      border-top: 1px solid var(--gold-hair);
-    }
-    .ctrl-link {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--subtle);
-      font-family: var(--font-sans);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      padding: 4px 0;
-      border-bottom: 1px solid transparent;
-      cursor: pointer;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .ctrl-link:hover { color: var(--ivory); }
-    .ctrl-link.active { color: var(--gold); border-bottom-color: var(--gold); }
-
     @media (max-width: 860px) {
       .topbar { padding: 14px 18px; }
       .studio-link { display: none; }
@@ -748,8 +678,7 @@
             </div>
             <p class="mat-desc-live" id="activeMatDesc"></p>
             <div class="mat-nav-links">
-              <button class="text-action" id="btnOpenLive" type="button" data-i18n="openLiveBtn">実機砂時計をライブ体験 →</button>
-              <a class="text-action subtle" href="#download" data-i18n="jumpTestBtn">先行プレイ ↓</a>
+              <a class="text-action" href="#download" data-i18n="jumpTestBtn">先行プレイ ↓</a>
             </div>
           </div>
         </div>
@@ -864,26 +793,6 @@
     </div>
   </footer>
 
-  <!-- Fullscreen Live Real-Engine Hourglass Overlay -->
-  <div class="live-modal" id="liveModal" aria-hidden="true">
-    <div class="live-modal-bar">
-      <span class="live-modal-title" id="liveModalLabel">86400 CHRONOS · COSMOS</span>
-      <button class="live-modal-close" id="btnCloseLive" type="button" data-i18n="closeLiveBtn">CLOSE ×</button>
-    </div>
-    <div class="live-canvas-host">
-      <canvas id="liveHourglass"></canvas>
-    </div>
-    <div class="live-modal-controls">
-      <button class="ctrl-link active" data-form="classic" type="button">CLASSIC</button>
-      <button class="ctrl-link" data-form="diamond" type="button">DIAMOND</button>
-      <button class="ctrl-link" data-form="orb" type="button">ORB</button>
-      <button class="ctrl-link" data-form="slim" type="button">SLIM</button>
-      <button class="ctrl-link" id="btnNextLiveMat" type="button" data-i18n="nextMatBtn">NEXT MATERIAL →</button>
-      <button class="ctrl-link" id="btnFlip" type="button" data-i18n="flipBtn">↻ FLIP</button>
-    </div>
-  </div>
-
-  <script src="engine.js"></script>
   <script>
   (function () {
     "use strict";
@@ -901,11 +810,7 @@
     var I18N = {
       ja: {
         tagline: "1日86,400秒を<br>静謐な砂時計へ",
-        openLiveBtn: "実機砂時計をライブ体験 →",
         jumpTestBtn: "先行プレイ ↓",
-        closeLiveBtn: "閉じる ×",
-        nextMatBtn: "次の素材 →",
-        flipBtn: "↻ 反転",
         craftEyebrow: "CRAFTSMANSHIP",
         craftTitle: "1日を造形する、4つの設計",
         craftLead: "数字を追うだけの時計から、<br>時間の重みと美しさを眺める器へ。",
@@ -951,11 +856,7 @@
       },
       en: {
         tagline: "One day. 86,400 seconds sculpted inside a single living hourglass.",
-        openLiveBtn: "EXPERIENCE LIVE ENGINE →",
         jumpTestBtn: "EARLY ACCESS ↓",
-        closeLiveBtn: "CLOSE ×",
-        nextMatBtn: "NEXT MATERIAL →",
-        flipBtn: "↻ FLIP",
         craftEyebrow: "CRAFTSMANSHIP",
         craftTitle: "THE ARCHITECTURE OF A SINGLE DAY",
         craftLead: "Beyond reading numbers — a quiet horological instrument that lets you feel time pass.",
@@ -1001,11 +902,7 @@
       },
       de: {
         tagline: "Ein Tag. 86.400 Sekunden, geformt in einer einzigen lebendigen Sanduhr.",
-        openLiveBtn: "LIVE-ENGINE ERLEBEN →",
         jumpTestBtn: "FRÜHZUGANG ↓",
-        closeLiveBtn: "SCHLIESSEN ×",
-        nextMatBtn: "NÄCHSTES MATERIAL →",
-        flipBtn: "↻ WENDEN",
         craftEyebrow: "HANDWERKSKUNST",
         craftTitle: "DIE ARCHITEKTUR EINES TAGES",
         craftLead: "Mehr als Ziffern lesen — ein ruhiges Zeitmessinstrument, das den Lauf der Zeit spürbar macht.",
@@ -1051,11 +948,7 @@
       },
       fr: {
         tagline: "Une journée. 86 400 secondes sculptées dans un sablier vivant.",
-        openLiveBtn: "ESSAYER LE MOTEUR EN DIRECT →",
         jumpTestBtn: "ACCÈS ANTICIPÉ ↓",
-        closeLiveBtn: "FERMER ×",
-        nextMatBtn: "MATIÈRE SUIVANTE →",
-        flipBtn: "↻ RETOURNER",
         craftEyebrow: "SAVOIR-FAIRE",
         craftTitle: "L'ARCHITECTURE D'UNE JOURNÉE",
         craftLead: "Plus qu'une horloge numérique — un instrument horloger apaisant qui donne corps au temps.",
@@ -1101,11 +994,7 @@
       },
       es: {
         tagline: "Un día. 86.400 segundos esculpidos en un reloj de arena vivo.",
-        openLiveBtn: "PROBAR MOTOR EN VIVO →",
         jumpTestBtn: "ACCESO ANTICIPADO ↓",
-        closeLiveBtn: "CERRAR ×",
-        nextMatBtn: "SIGUIENTE MATERIAL →",
-        flipBtn: "↻ GIRAR",
         craftEyebrow: "ARTESANÍA",
         craftTitle: "LA ARQUITECTURA DE UN DÍA",
         craftLead: "Más allá de leer números: un reloj de escritorio sereno para contemplar el paso del tiempo.",
@@ -1151,11 +1040,7 @@
       },
       pt: {
         tagline: "Um dia. 86.400 segundos esculpidos em uma ampulheta viva.",
-        openLiveBtn: "VER MOTOR AO VIVO →",
         jumpTestBtn: "ACESSO ANTECIPADO ↓",
-        closeLiveBtn: "FECHAR ×",
-        nextMatBtn: "PRÓXIMO MATERIAL →",
-        flipBtn: "↻ VIRAR",
         craftEyebrow: "ARTESANATO",
         craftTitle: "A ARQUITETURA DE UM DIA",
         craftLead: "Mais do que ler números — um relógio de mesa sereno para sentir o tempo passar.",
@@ -1203,9 +1088,6 @@
 
     var currentLang = "ja";
     var activeMatIdx = 0;
-    var activeForm = "classic";
-    var renderer = null;
-    var liveModalOpen = false;
 
     function detectInitialLang() {
       try {
@@ -1244,10 +1126,8 @@
       var titleEl = document.getElementById("activeMatTitle");
       var tierEl = document.getElementById("activeMatTier");
       var descEl = document.getElementById("activeMatDesc");
-      var modalLbl = document.getElementById("liveModalLabel");
       if (titleEl) titleEl.textContent = m.name;
       if (tierEl) tierEl.textContent = m.tier;
-      if (modalLbl) modalLbl.textContent = "86400 CHRONOS · " + m.name;
       if (descEl) {
         var matDict = (I18N[currentLang] && I18N[currentLang].mat) || I18N.en.mat;
         descEl.innerHTML = matDict[m.id] || "";
@@ -1301,7 +1181,6 @@
         velocity = 0;
       }
       updateActiveMatText();
-      syncRendererOptions();
     }
 
     function renderPlanets() {
@@ -1349,85 +1228,6 @@
     viewportEl.addEventListener("pointerup", endDrag);
     viewportEl.addEventListener("pointercancel", endDrag);
 
-    // Live Real-Engine Modal
-    var liveModal = document.getElementById("liveModal");
-    var canvas = document.getElementById("liveHourglass");
-
-    function ensureRenderer() {
-      if (renderer || !canvas || !window.App86400Renderer || !window.App86400Renderer.HourglassRenderer) return;
-      var m = MATERIALS[activeMatIdx];
-      renderer = new window.App86400Renderer.HourglassRenderer(canvas, {
-        skin: m.id,
-        background: m.bg,
-        mode: "clock",
-        scale: 1.0,
-        readoutScale: 1.0,
-        dimmer: 100,
-        ecoMode: false,
-        cosmosHue: 205,
-        glassForm: activeForm,
-        bottomOffset: 0,
-        oledShift: false,
-        showDigitalTime: true,
-        showDate: false,
-        displayMode: "both"
-      });
-    }
-
-    function syncRendererOptions() {
-      if (!renderer || typeof renderer.setOptions !== "function") return;
-      var m = MATERIALS[activeMatIdx];
-      renderer.setOptions({
-        skin: m.id,
-        background: m.bg,
-        glassForm: activeForm
-      });
-    }
-
-    document.getElementById("btnOpenLive").addEventListener("click", function () {
-      liveModal.classList.add("open");
-      liveModal.setAttribute("aria-hidden", "false");
-      liveModalOpen = true;
-      ensureRenderer();
-      syncRendererOptions();
-      if (renderer && typeof renderer.resize === "function") {
-        setTimeout(function () { renderer.resize(); }, 20);
-      }
-    });
-
-    document.getElementById("btnCloseLive").addEventListener("click", function () {
-      liveModal.classList.remove("open");
-      liveModal.setAttribute("aria-hidden", "true");
-      liveModalOpen = false;
-    });
-
-    document.getElementById("btnNextLiveMat").addEventListener("click", function () {
-      selectMaterial(activeMatIdx + 1, true);
-    });
-
-    document.getElementById("btnFlip").addEventListener("click", function () {
-      if (renderer && typeof renderer.triggerMidnightTest === "function") {
-        renderer.triggerMidnightTest();
-      }
-    });
-
-    var formBtns = document.querySelectorAll(".live-modal-controls [data-form]");
-    for (var f = 0; f < formBtns.length; f++) {
-      formBtns[f].addEventListener("click", function () {
-        activeForm = this.getAttribute("data-form");
-        for (var j = 0; j < formBtns.length; j++) {
-          formBtns[j].classList.toggle("active", formBtns[j] === this);
-        }
-        syncRendererOptions();
-      });
-    }
-
-    window.addEventListener("resize", function () {
-      if (liveModalOpen && renderer && typeof renderer.resize === "function") {
-        renderer.resize();
-      }
-    });
-
     // Main Animation Loop
     var lastTs = performance.now();
     var secValEl = document.getElementById("liveSecVal");
@@ -1456,7 +1256,7 @@
         }
       }
 
-      if (!isDragging && !liveModalOpen) {
+      if (!isDragging) {
         if (targetAngle !== null) {
           var delta = targetAngle - orbitAngle;
           if (Math.abs(delta) < 0.08) {
@@ -1474,15 +1274,10 @@
               orbEls[c].classList.toggle("is-active", c === activeMatIdx);
             }
             updateActiveMatText();
-            syncRendererOptions();
-          }
+                }
         }
       }
       renderPlanets();
-
-      if (liveModalOpen && renderer && typeof renderer.render === "function") {
-        renderer.render(nowDate, nowMs, dt, nowDate.getMilliseconds() / 1000);
-      }
 
       requestAnimationFrame(tick);
     }
