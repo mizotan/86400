@@ -209,9 +209,9 @@
       margin-bottom: 12px;
     }
     .title-86400 {
-      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(56px, 9.5vw, 104px);
-      font-weight: 600;
+      font-weight: 400;
       line-height: 0.96;
       letter-spacing: 0.06em;
       padding-left: 0.06em;
@@ -229,7 +229,7 @@
     .title-chronos {
       font-family: 'Cinzel', 'Cormorant Garamond', serif;
       font-size: clamp(18px, 2.6vw, 28px);
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: 0.34em;
       padding-left: 0.34em;
       background: linear-gradient(180deg, #d8bb8d 0%, #c4a473 60%, #b18f5c 100%);
@@ -239,15 +239,39 @@
     }
     .live-seconds-line {
       margin-top: 14px;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
       font-family: 'Cinzel', 'Cormorant Garamond', serif;
       font-size: 13px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.14em;
       color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
     }
     .live-seconds-line strong {
-      font-weight: 500;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      width: 4.55em;
+      font-weight: 400;
       font-size: 15px;
+      letter-spacing: 0;
       color: #c4a473;
+    }
+    .sec-ch {
+      display: inline-block;
+      width: 0.82em;
+      text-align: center;
+    }
+    .sec-comma {
+      display: inline-block;
+      width: 0.36em;
+      text-align: center;
+    }
+    .sec-sep {
+      margin: 0 0.45em;
+      letter-spacing: 0;
     }
 
     /* Main Editorial Split — Muse Left, Typography Right, Zero Borders */
@@ -702,7 +726,7 @@
           <span class="title-chronos">CHRONOS</span>
         </h1>
         <div class="live-seconds-line" aria-label="Remaining seconds of 86,400">
-          <strong id="liveSecVal">86,400</strong> / 86,400
+          <strong id="liveSecVal"><span class="sec-ch">8</span><span class="sec-ch">6</span><span class="sec-comma">,</span><span class="sec-ch">4</span><span class="sec-ch">0</span><span class="sec-ch">0</span></strong><span class="sec-sep">/</span><span>86,400</span>
         </div>
       </div>
     </section>
@@ -714,7 +738,7 @@
         </div>
 
         <div class="muse-copy">
-          <p class="muse-lead" data-i18n="tagline">1日86,400秒を静謐な砂時計へ</p>
+          <p class="muse-lead" data-i18n="tagline">1日86,400秒を<br>静謐な砂時計へ</p>
           <div class="hairline-short"></div>
 
           <div class="active-material-block">
@@ -767,7 +791,7 @@
       <div class="wrap">
         <div class="sec-kicker" data-i18n="edEyebrow">EDITIONS</div>
         <h2 class="sec-heading" data-i18n="edTitle">無料で始めて、買い切りで永久解放</h2>
-        <p class="sec-intro" data-i18n="edLead">基本機能は無料。48時間の無料トライアルで全素材を試してから、買い切りで永久解放できます。</p>
+        <p class="sec-intro" data-i18n="edLead">基本機能は無料。<br>48時間の無料トライアルで全素材を試してから、<br>買い切りで永久解放できます。</p>
 
         <div class="editions-split">
           <div class="edition-col">
@@ -876,7 +900,7 @@
 
     var I18N = {
       ja: {
-        tagline: "1日86,400秒を静謐な砂時計へ",
+        tagline: "1日86,400秒を<br>静謐な砂時計へ",
         openLiveBtn: "実機砂時計をライブ体験 →",
         jumpTestBtn: "先行プレイ ↓",
         closeLiveBtn: "閉じる ×",
@@ -895,7 +919,7 @@
         p4Body: "画面スリープ抑止・調光ディマー・微細ピクセルシフトを搭載。<br>完全オフライン動作で、<br>静かなデスククロックとして機能します。",
         edEyebrow: "EDITIONS",
         edTitle: "無料で始めて、買い切りで永久解放",
-        edLead: "基本機能は無料。48時間の無料トライアルで全素材を試してから、買い切りで永久解放できます。",
+        edLead: "基本機能は無料。<br>48時間の無料トライアルで全素材を試してから、<br>買い切りで永久解放できます。",
         edFreeTitle: "無料版",
         edFree1: "24時間砂時計デスククロック",
         edFree2: "PLAIN マテリアル＋2種の背景",
@@ -916,13 +940,13 @@
         linkPrivacy: "プライバシーポリシー",
         linkTerms: "利用規約",
         mat: {
-          cosmos: "星屑と深宇宙の星雲が静かに降り積もる、深淵の宇宙砂時計。",
-          mercury: "鏡面のように周囲を映す液体水銀が、重厚な雫となって時を刻む。",
-          aqua: "揺らめく水光と泡がガラスの中で呼吸する、透明感あふれる深海モデル。",
-          nixie: "真空管の温かいオレンジの光で秒数を灯す、ヴィンテージ電子時計。",
-          astrolabe: "真鍮と星図が回転しながら時を告げる、古天文学の精密儀器。",
-          flow: "穏やかな砂丘と淡い光が流れる、ミニマルで上品なモダンモデル。",
-          plain: "余計な装飾を削ぎ落とした、純粋なモノクロームの標準モデル。"
+          cosmos: "星屑と深宇宙の星雲が静かに降り積もる、<br>深淵の宇宙砂時計。",
+          mercury: "鏡面のように周囲を映す液体水銀が、<br>重厚な雫となって時を刻む。",
+          aqua: "揺らめく水光と泡がガラスの中で呼吸する、<br>透明感あふれる深海モデル。",
+          nixie: "真空管の温かいオレンジの光で秒数を灯す、<br>ヴィンテージ電子時計。",
+          astrolabe: "真鍮と星図が回転しながら時を告げる、<br>古天文学の精密儀器。",
+          flow: "穏やかな砂丘と淡い光が流れる、<br>ミニマルで上品なモダンモデル。",
+          plain: "余計な装飾を削ぎ落とした、<br>純粋なモノクロームの標準モデル。"
         }
       },
       en: {
@@ -1226,7 +1250,7 @@
       if (modalLbl) modalLbl.textContent = "86400 CHRONOS · " + m.name;
       if (descEl) {
         var matDict = (I18N[currentLang] && I18N[currentLang].mat) || I18N.en.mat;
-        descEl.textContent = matDict[m.id] || "";
+        descEl.innerHTML = matDict[m.id] || "";
       }
     }
 
@@ -1421,7 +1445,15 @@
       var remainingSec = Math.max(0, 86400 - elapsedSec);
       if (remainingSec !== lastDisplayedSec) {
         lastDisplayedSec = remainingSec;
-        if (secValEl) secValEl.textContent = remainingSec.toLocaleString("en-US");
+        if (secValEl) {
+          var formatted = remainingSec.toLocaleString("en-US");
+          var out = "";
+          for (var s = 0; s < formatted.length; s++) {
+            var ch = formatted.charAt(s);
+            out += '<span class="' + (ch === "," ? "sec-comma" : "sec-ch") + '">' + ch + "</span>";
+          }
+          secValEl.innerHTML = out;
+        }
       }
 
       if (!isDragging && !liveModalOpen) {
