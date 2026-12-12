@@ -1,228 +1,1464 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>86400 Chronos — 24-Hour Hourglass Clock | Bonsai Project</title>
-  <meta name="description" content="86400 Chronos is a minimalist 24-hour hourglass desk clock for Android. One grain. One second. Crafted by Bonsai Project.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>86400 Chronos — 24-Hour Hourglass Desk Clock | BONSAI PROJECT</title>
+
+  <!-- 1. SEO & Crawler Control -->
+  <meta name="description" content="86400 Chronos — 1日86,400秒を1本の砂時計に凝縮する、盆栽企画の24時間デスククロック。7つの物理マテリアル・4つのガラス造形・自由レイアウト・タイマー搭載。" />
+  <meta name="keywords" content="86400 Chronos,砂時計,デスククロック,時計アプリ,Android,Hourglass,Desk Clock,Chronos,BONSAI PROJECT,盆栽企画" />
+  <meta name="author" content="BONSAI PROJECT" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#050608" />
+
+  <!-- 2. Canonical & 6-Language hreflang -->
+  <link rel="canonical" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="ja" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="en" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="de" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="fr" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="es" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="pt" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="x-default" href="https://mizotan.github.io/86400/" />
+
+  <!-- 3. Icons -->
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <!-- 4. OGP / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BONSAI PROJECT" />
+  <meta property="og:title" content="86400 Chronos — 24-Hour Hourglass Desk Clock" />
+  <meta property="og:description" content="One day. 86,400 seconds. Seven living materials sculpted inside four glass forms. A 24-hour hourglass desk clock by BONSAI PROJECT." />
+  <meta property="og:url" content="https://mizotan.github.io/86400/" />
+  <meta property="og:image" content="https://mizotan.github.io/86400/1024x500.png" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="86400 Chronos — 24-Hour Hourglass Desk Clock" />
+  <meta name="twitter:description" content="One day. 86,400 seconds. Seven living materials sculpted inside four glass forms." />
+  <meta name="twitter:image" content="https://mizotan.github.io/86400/1024x500.png" />
+
+  <!-- 5. JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "86400 Chronos",
+    "alternateName": "86400 Chronos — Hourglass Desk Clock",
+    "url": "https://mizotan.github.io/86400/",
+    "image": "https://mizotan.github.io/86400/1024x500.png",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android",
+    "description": "A 24-hour hourglass desk clock visualizing 86,400 seconds of the day with 7 living materials, 4 glass forms, 8 backgrounds, free layout, and an integrated hourglass timer.",
+    "inLanguage": ["ja", "en", "de", "fr", "es", "pt"],
+    "author": {
+      "@type": "Organization",
+      "name": "BONSAI PROJECT",
+      "url": "https://mizotan.github.io/bonsaiproject/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+
+  <!-- 6. Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #000000;
-      --text: #eceae4;
-      --muted: #9a9890;
-      --gold: #d8be8a;
-      --hairline: rgba(216, 190, 138, 0.24);
-      --hairline-dim: rgba(255, 255, 255, 0.10);
+      --bg: #050608;
+      --gold: #d4af37;
+      --gold-dim: rgba(212, 175, 55, 0.34);
+      --gold-hair: rgba(212, 175, 55, 0.2);
+      --ivory: #f4efe4;
+      --muted: #9b9fa9;
+      --subtle: #666b76;
+      --font-display: 'Cinzel', 'Cormorant Garamond', serif;
+      --font-serif: 'Cormorant Garamond', 'Shippori Mincho', serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Mincho ProN", "Yu Mincho", serif;
-      line-height: 1.8;
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ivory); }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ivory);
+      line-height: 1.85;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 64px 24px 56px;
-    }
-    .top-bar {
+
+    /* Minimal Top Bar — Zero Box */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 90;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 56px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.20em;
-      text-transform: uppercase;
+      justify-content: space-between;
+      padding: 18px 36px;
+      background: linear-gradient(180deg, rgba(5, 6, 8, 0.92) 0%, rgba(5, 6, 8, 0) 100%);
     }
-    .top-bar a {
+    .studio-link {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.32em;
       color: var(--muted);
       text-decoration: none;
+      transition: color 0.25s;
     }
-    .top-bar a:hover { color: var(--gold); }
+    .studio-link:hover { color: var(--gold); }
+
+    .lang-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
     .lang-btn {
-      background: transparent;
+      appearance: none;
       border: none;
-      border-bottom: 1px solid var(--hairline);
-      color: var(--gold);
+      background: transparent;
+      color: var(--subtle);
+      font-family: var(--font-sans);
       font-size: 11px;
-      letter-spacing: 0.20em;
-      padding: 2px 4px;
-      cursor: pointer;
-    }
-    header {
-      text-align: center;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    h1 {
       font-weight: 400;
-      font-size: clamp(28px, 7vw, 40px);
-      letter-spacing: 0.22em;
-      text-indent: 0.22em;
+      letter-spacing: 0.16em;
+      padding: 4px 0;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.25s;
+    }
+    .lang-btn:hover { color: var(--ivory); }
+    .lang-btn.active { color: var(--gold); }
+    .lang-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* Layout Container */
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* Top Celestial Planets + Brand Title */
+    .celestial-head {
+      padding-top: 72px;
+      text-align: center;
+      position: relative;
+    }
+    .planet-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 150px;
+      margin: 0 auto;
+      perspective: 900px;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .planet-viewport:active { cursor: grabbing; }
+    .planet-ring {
+      position: absolute;
+      top: 52%; left: 50%;
+      width: 0; height: 0;
+      transform-style: preserve-3d;
+    }
+    /* Pure floating spheres — zero card frame */
+    .planet-orb {
+      position: absolute;
+      top: -28px; left: -28px;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.58), inset 4px 4px 10px rgba(255, 255, 255, 0.22);
+      transition: filter 0.3s;
+    }
+    .planet-orb.is-active {
+      box-shadow:
+        inset -6px -8px 14px rgba(0, 0, 0, 0.5),
+        inset 4px 4px 12px rgba(255, 255, 255, 0.35),
+        0 0 28px rgba(212, 175, 55, 0.42);
+    }
+
+    .title-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 14px;
       margin-bottom: 12px;
     }
-    .tagline {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.30em;
-      text-indent: 0.30em;
+    .title-86400 {
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(56px, 9.5vw, 104px);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
+      background: linear-gradient(180deg, #d8bb8d 0%, #c4a473 55%, #b18f5c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .title-rule {
+      width: min(320px, 68vw);
+      height: 1px;
+      margin: 14px 0 12px;
+      background: linear-gradient(90deg, transparent 0%, #d8bb8d 50%, transparent 100%);
+    }
+    .title-chronos {
+      font-family: 'Cinzel', 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.6vw, 28px);
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      background: linear-gradient(180deg, #d8bb8d 0%, #c4a473 60%, #b18f5c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .live-seconds-line {
+      margin-top: 14px;
+      font-family: 'Cinzel', 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--subtle);
+    }
+    .live-seconds-line strong {
+      font-weight: 500;
+      font-size: 15px;
+      color: #c4a473;
+    }
+
+    /* Main Editorial Split — Muse Left, Typography Right, Zero Borders */
+    .muse-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 48px;
+      padding: 12px 0 72px;
+    }
+    .muse-figure {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .muse-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, black 6%, black 92%, transparent 100%),
+        linear-gradient(to right, transparent 0%, black 5%, black 92%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, black 6%, black 92%, transparent 100%),
+        linear-gradient(to right, transparent 0%, black 5%, black 92%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .muse-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      padding-right: 12px;
+    }
+    .muse-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ivory);
+    }
+    .hairline-short {
+      width: 64px;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    /* Active Planet Editorial Readout */
+    .active-material-block {
+      width: 100%;
+      padding: 18px 0;
+      border-top: 1px solid var(--gold-hair);
+      border-bottom: 1px solid var(--gold-hair);
+    }
+    .mat-meta-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .mat-title-live {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.24em;
       color: var(--gold);
+    }
+    .mat-tier-live {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--subtle);
       text-transform: uppercase;
     }
-    section {
-      padding: 36px 0;
-      border-bottom: 1px solid var(--hairline-dim);
+    .mat-desc-live {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--muted);
+      min-height: 52px;
     }
-    h2 {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    .mat-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 14px;
+    }
+    .text-action {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ivory);
+      font-family: var(--font-sans);
       font-size: 11px;
-      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--gold-dim);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .text-action:hover { color: var(--gold); border-color: var(--gold); }
+    .text-action.subtle {
+      color: var(--muted);
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+    .text-action.subtle:hover { color: var(--ivory); border-bottom-color: var(--ivory); }
+
+    /* Editorial Sections — Pure Hairlines, Zero Cards */
+    .editorial-section {
+      padding: 84px 0;
+      border-top: 1px solid var(--gold-hair);
+    }
+    .sec-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sec-heading {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--ivory);
+      margin-bottom: 14px;
+    }
+    .sec-intro {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 48px;
+    }
+
+    /* 01-04 Ledger Rows */
+    .ledger {
+      border-top: 1px solid var(--gold-hair);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 1.35fr;
+      gap: 28px;
+      padding: 30px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: baseline;
+    }
+    .ledger-num {
+      font-family: var(--font-display);
+      font-size: 12px;
       letter-spacing: 0.26em;
       color: var(--gold);
+    }
+    .ledger-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--ivory);
+    }
+    .ledger-body {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    /* Open 2-Column Editions Split — Zero Boxes */
+    .editions-split {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .vertical-rule {
+      width: 1px;
+      height: 100%;
+      min-height: 200px;
+      background: var(--gold-hair);
+    }
+    .edition-col-tag {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--subtle);
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
-    p {
-      font-size: 14px;
-      color: rgba(236, 234, 228, 0.84);
-      margin-bottom: 12px;
+    .edition-col-tag.gold { color: var(--gold); }
+    .edition-col h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      margin-bottom: 22px;
     }
-    p:last-child { margin-bottom: 0; }
-    ul {
+    .edition-lines {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
-      color: rgba(236, 234, 228, 0.84);
+      gap: 12px;
+      font-size: 14px;
+      color: #c8ccd6;
     }
-    ul li::before {
+    .edition-lines li {
+      padding-left: 18px;
+      position: relative;
+    }
+    .edition-lines li::before {
       content: "—";
+      position: absolute;
+      left: 0;
       color: var(--gold);
-      margin-right: 10px;
     }
-    .links {
+
+    /* Early Access — Open Hairline Layout */
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    .access-note {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+    .access-actions {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
     }
-    .links a {
-      display: flex;
-      justify-content: space-between;
+    .step-link {
+      display: inline-flex;
       align-items: center;
-      padding: 14px 2px;
-      border-bottom: 1px solid var(--hairline-dim);
-      color: var(--text);
+      gap: 14px;
       text-decoration: none;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 12px;
+      font-size: 13px;
       letter-spacing: 0.14em;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gold-dim);
+      color: var(--ivory);
+      transition: color 0.25s, border-color 0.25s, padding-left 0.25s;
+    }
+    .step-link:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      padding-left: 6px;
+    }
+    .step-link.primary {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      font-weight: 500;
+    }
+    .qr-minimal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .qr-minimal img {
+      width: 128px; height: 128px;
+      padding: 8px;
+      background: #ffffff;
+      display: block;
+    }
+    .qr-minimal span {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--subtle);
       text-transform: uppercase;
     }
-    .links a:last-child { border-bottom: none; }
-    .links a:hover { color: var(--gold); }
-    .links span.arrow { color: var(--gold); }
+
+    /* Footer */
     footer {
-      text-align: center;
-      padding-top: 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      border-top: 1px solid var(--gold-hair);
+      padding: 48px 0 64px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ivory);
+    }
+    .footer-brand img { width: 24px; height: 24px; opacity: 0.9; }
+    .footer-brand span {
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-links a {
+      color: var(--subtle);
+      text-decoration: none;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      transition: color 0.25s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      width: 100%;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
       font-size: 11px;
       letter-spacing: 0.18em;
-      color: var(--muted);
+      color: var(--subtle);
     }
-    footer p {
+
+    /* Fullscreen Live Real-Engine Hourglass Overlay */
+    .live-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #040507;
+      display: none;
+      flex-direction: column;
+    }
+    .live-modal.open { display: flex; }
+    .live-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--gold-hair);
+    }
+    .live-modal-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+    }
+    .live-modal-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ivory);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    .live-modal-close:hover { color: var(--gold); }
+    .live-canvas-host {
+      flex: 1;
+      position: relative;
+      min-height: 300px;
+    }
+    #liveHourglass {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .live-modal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 16px 20px 24px;
+      border-top: 1px solid var(--gold-hair);
+    }
+    .ctrl-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--subtle);
+      font-family: var(--font-sans);
       font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
+      letter-spacing: 0.2em;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
     }
-    [data-lang="ja"] { display: none; }
-    html.is-ja [data-lang="en"] { display: none; }
-    html.is-ja [data-lang="ja"] { display: block; }
-    html.is-ja span[data-lang="ja"] { display: inline; }
+    .ctrl-link:hover { color: var(--ivory); }
+    .ctrl-link.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    @media (max-width: 860px) {
+      .topbar { padding: 14px 18px; }
+      .studio-link { display: none; }
+      .lang-nav { width: 100%; justify-content: center; gap: 14px; }
+      .wrap { padding: 0 22px; }
+      .celestial-head { padding-top: 62px; }
+      .planet-viewport { height: 130px; }
+      .muse-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-bottom: 56px;
+      }
+      .muse-copy { padding-right: 0; }
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 24px 0;
+      }
+      .editions-split {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .vertical-rule {
+        width: 100%;
+        height: 1px;
+        min-height: 1px;
+      }
+      .access-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .qr-minimal { align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="top-bar">
-      <a href="https://mizotan.github.io/bonsaiproject/">← Bonsai Project</a>
-      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">JP</button>
+  <header class="topbar">
+    <a class="studio-link" href="https://mizotan.github.io/bonsaiproject/">BONSAI PROJECT</a>
+    <nav class="lang-nav" aria-label="Language Selector">
+      <button class="lang-btn" data-lang="ja" type="button">JA</button>
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="de" type="button">DE</button>
+      <button class="lang-btn" data-lang="fr" type="button">FR</button>
+      <button class="lang-btn" data-lang="es" type="button">ES</button>
+      <button class="lang-btn" data-lang="pt" type="button">PT</button>
     </nav>
+  </header>
 
-    <header>
-      <h1>86400 Chronos</h1>
-      <div class="tagline" data-lang="en">One Grain. One Second.</div>
-      <div class="tagline" data-lang="ja">一粒、一秒。</div>
-    </header>
+  <main>
+    <section class="celestial-head">
+      <div class="wrap">
+        <div class="planet-viewport" id="planetViewport" aria-label="Orbiting 7 Materials">
+          <div class="planet-ring" id="planetRing"></div>
+        </div>
 
-    <section>
-      <h2>Overview</h2>
-      <div data-lang="en">
-        <p>86400 Chronos is a minimalist 24-hour hourglass desk clock for Android. Each day holds 86,400 seconds—visualized as quiet, falling grains on a pure OLED black canvas.</p>
-        <p>Designed for always-on interior use, it combines customizable sand materials, crystal vessel forms, midnight flip choreography, an hourglass timer, and free layout positioning.</p>
-      </div>
-      <div data-lang="ja">
-        <p>86400 Chronos は、1日＝86,400秒を一粒一秒の砂として静かに刻む、Android 向けのミニマルな24時間砂時計デスククロックです。</p>
-        <p>純黒 OLED に映える常時点灯インテリア設計をベースに、砂素材・ガラス造形・0時の自動反転演出・砂時計タイマー・自由レイアウト調整を備えています。</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Features</h2>
-      <ul data-lang="en">
-        <li>24-hour real-time hourglass synchronized to 86,400 seconds per day</li>
-        <li>Pure OLED black display with always-on care and subtle pixel-shift protection</li>
-        <li>7 sand materials, 4 crystal forms, and 8 ambient backgrounds</li>
-        <li>Midnight 0:00 mechanical flip choreography &amp; dedicated Hourglass Timer</li>
-        <li>Free Layout drag &amp; pinch-to-resize for both hourglass and clock typography</li>
-      </ul>
-      <ul data-lang="ja">
-        <li>1日86,400秒と完全同期するリアルタイム24時間砂時計</li>
-        <li>純黒OLEDに最適化した常時点灯と焼き付き軽減ケア機能</li>
-        <li>7種類の砂素材・4種類のガラス造形・8種類の背景テーマ</li>
-        <li>午前0時の反転演出と専用砂時計タイマーモード</li>
-        <li>砂時計と文字を自由に配置・サイズ変更できるフリーレイアウト</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Official Links</h2>
-      <div class="links">
-        <a href="https://mizotan.github.io/privacypolicy/" target="_blank" rel="noopener noreferrer">
-          <span>Privacy Policy</span><span class="arrow">↗</span>
-        </a>
-        <a href="https://mizotan.github.io/terms/" target="_blank" rel="noopener noreferrer">
-          <span>Terms of Service</span><span class="arrow">↗</span>
-        </a>
-        <a href="https://mizotan.github.io/bonsaiproject/" target="_blank" rel="noopener noreferrer">
-          <span>Bonsai Project Portal</span><span class="arrow">↗</span>
-        </a>
-        <a href="mailto:bonsai.project.2026@gmail.com">
-          <span>Contact — bonsai.project.2026@gmail.com</span><span class="arrow">↗</span>
-        </a>
+        <h1 class="title-lockup">
+          <span class="title-86400">86400</span>
+          <span class="title-rule" aria-hidden="true"></span>
+          <span class="title-chronos">CHRONOS</span>
+        </h1>
+        <div class="live-seconds-line" aria-label="Remaining seconds of 86,400">
+          <strong id="liveSecVal">86,400</strong> / 86,400
+        </div>
       </div>
     </section>
 
-    <footer>
-      <p>盆栽企画 · BONSAI PROJECT</p>
-      <p>© 2026 Bonsai Project. All Rights Reserved.</p>
-    </footer>
+    <section class="wrap">
+      <div class="muse-hero">
+        <div class="muse-figure">
+          <img src="chronos_muse.webp" alt="86400 Chronos — Woman holding the Cosmos Hourglass" />
+        </div>
+
+        <div class="muse-copy">
+          <p class="muse-lead" data-i18n="tagline">1日86,400秒を静謐な砂時計へ</p>
+          <div class="hairline-short"></div>
+
+          <div class="active-material-block">
+            <div class="mat-meta-row">
+              <span class="mat-title-live" id="activeMatTitle">COSMOS</span>
+              <span class="mat-tier-live" id="activeMatTier">ELEGANCE</span>
+            </div>
+            <p class="mat-desc-live" id="activeMatDesc"></p>
+            <div class="mat-nav-links">
+              <button class="text-action" id="btnOpenLive" type="button" data-i18n="openLiveBtn">実機砂時計をライブ体験 →</button>
+              <a class="text-action subtle" href="#download" data-i18n="jumpTestBtn">先行プレイ ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="craft">
+      <div class="wrap">
+        <div class="sec-kicker" data-i18n="craftEyebrow">CRAFTSMANSHIP</div>
+        <h2 class="sec-heading" data-i18n="craftTitle">1日を造形する、4つの設計</h2>
+        <p class="sec-intro" data-i18n="craftLead">数字を追うだけの時計から、時間の重みと美しさを眺める器へ。</p>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-num">01 · VOLUME</div>
+            <div class="ledger-title" data-i18n="p1Title">86,400秒を体積で刻む</div>
+            <div class="ledger-body" data-i18n="p1Body">0時から24時まで、1日の経過を3D体積保存の砂時計でリアルタイム描写。残された今日の時間がひと目で伝わります。</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">02 · MATTER</div>
+            <div class="ledger-title" data-i18n="p2Title">7つの質感と4つのガラス造形</div>
+            <div class="ledger-body" data-i18n="p2Body">宇宙星雲・液体水銀・ニキシー管・天球儀・深海光など7素材に、4種のガラス形状と8種の空間背景を自在に組み合わせられます。</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">03 · FREEDOM</div>
+            <div class="ledger-title" data-i18n="p3Title">自由レイアウトと砂時計タイマー</div>
+            <div class="ledger-body" data-i18n="p3Body">縦画面・横画面それぞれで砂時計と時計表示の位置や大きさを自由に配置。集中作業に使える砂時計タイマーも内蔵しています。</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">04 · PERMANENCE</div>
+            <div class="ledger-title" data-i18n="p4Title">常時表示と有機ELへの配慮</div>
+            <div class="ledger-body" data-i18n="p4Body">画面スリープ抑止・調光ディマー・微細ピクセルシフトを搭載。完全オフライン動作で、静かなデスククロックとして機能します。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="editions">
+      <div class="wrap">
+        <div class="sec-kicker" data-i18n="edEyebrow">EDITIONS</div>
+        <h2 class="sec-heading" data-i18n="edTitle">無料で始めて、買い切りで永久解放</h2>
+        <p class="sec-intro" data-i18n="edLead">基本機能は無料。48時間の無料トライアルで全素材を試してから、買い切りで永久解放できます。</p>
+
+        <div class="editions-split">
+          <div class="edition-col">
+            <div class="edition-col-tag">STANDARD</div>
+            <h3 data-i18n="edFreeTitle">無料版</h3>
+            <ul class="edition-lines">
+              <li data-i18n="edFree1">24時間砂時計デスククロック</li>
+              <li data-i18n="edFree2">PLAIN マテリアル＋2種の背景</li>
+              <li data-i18n="edFree3">動画視聴で48時間すべての素材を体験可能</li>
+              <li data-i18n="edFree4">完全オフライン・アカウント登録不要</li>
+            </ul>
+          </div>
+          <div class="vertical-rule" aria-hidden="true"></div>
+          <div class="edition-col">
+            <div class="edition-col-tag gold">ONE-TIME UNLOCK</div>
+            <h3>✦ ELEGANCE</h3>
+            <ul class="edition-lines">
+              <li data-i18n="edPro1">全7マテリアル・4ガラス形状・8背景を永久解放</li>
+              <li data-i18n="edPro2">砂時計タイマー＆縦横独立の自由レイアウト</li>
+              <li data-i18n="edPro3">アプリ内の全広告を永久に非表示</li>
+              <li data-i18n="edPro4">サブスクなし・1回限りの買い切り</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="download">
+      <div class="wrap">
+        <div class="sec-kicker" data-i18n="ctaEyebrow">EARLY ACCESS · クローズドテスト</div>
+        <h2 class="sec-heading" data-i18n="ctaTitle">Android 先行プレイに参加する</h2>
+        <p class="sec-intro" data-i18n="ctaLead">現在 Google Play クローズドテスト実施中です。2ステップですぐにお試しいただけます。</p>
+
+        <div class="access-grid">
+          <div>
+            <p class="access-note" data-i18n="ctaNote">初回のみ STEP 1 のGoogleグループへ参加したあと、STEP 2 から「テスターになる」をタップして Google Play よりダウンロードしてください。</p>
+            <div class="access-actions">
+              <a class="step-link" href="https://groups.google.com/g/bonsaiproject2026/" target="_blank" rel="noopener noreferrer" data-i18n="step1Btn">
+                STEP 1 · 先行プレイに登録 — Googleグループへ参加
+              </a>
+              <a class="step-link primary" href="https://play.google.com/apps/testing/com.bonsai.clock86400" target="_blank" rel="noopener noreferrer" data-i18n="step2Btn">
+                STEP 2 · 登録後DL — Google Play で入手 →
+              </a>
+            </div>
+          </div>
+          <div class="qr-minimal">
+            <img src="qr_86400.png" alt="86400 Chronos Google Play Closed Test QR" />
+            <span data-i18n="qrLabel">STEP 2 登録後DL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <a class="footer-brand" href="https://mizotan.github.io/bonsaiproject/">
+          <img src="rogo.png" alt="BONSAI PROJECT Logo" />
+          <span>BONSAI PROJECT</span>
+        </a>
+        <div class="footer-links">
+          <a href="https://mizotan.github.io/bonsaiproject/" data-i18n="linkPortal">盆栽企画 公式ポータル</a>
+          <a href="https://mizotan.github.io/privacypolicy/" data-i18n="linkPrivacy">プライバシーポリシー</a>
+          <a href="https://mizotan.github.io/terms/" data-i18n="linkTerms">利用規約</a>
+          <a href="mailto:bonsai.project.2026@gmail.com">CONTACT</a>
+        </div>
+      </div>
+      <div class="footer-copy">© 2026 BONSAI PROJECT · MADE IN JAPAN</div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Live Real-Engine Hourglass Overlay -->
+  <div class="live-modal" id="liveModal" aria-hidden="true">
+    <div class="live-modal-bar">
+      <span class="live-modal-title" id="liveModalLabel">86400 CHRONOS · COSMOS</span>
+      <button class="live-modal-close" id="btnCloseLive" type="button" data-i18n="closeLiveBtn">CLOSE ×</button>
+    </div>
+    <div class="live-canvas-host">
+      <canvas id="liveHourglass"></canvas>
+    </div>
+    <div class="live-modal-controls">
+      <button class="ctrl-link active" data-form="classic" type="button">CLASSIC</button>
+      <button class="ctrl-link" data-form="diamond" type="button">DIAMOND</button>
+      <button class="ctrl-link" data-form="orb" type="button">ORB</button>
+      <button class="ctrl-link" data-form="slim" type="button">SLIM</button>
+      <button class="ctrl-link" id="btnNextLiveMat" type="button" data-i18n="nextMatBtn">NEXT MATERIAL →</button>
+      <button class="ctrl-link" id="btnFlip" type="button" data-i18n="flipBtn">↻ FLIP</button>
+    </div>
   </div>
 
+  <script src="engine.js"></script>
   <script>
-    (function () {
-      var btn = document.getElementById("langToggle");
-      var root = document.documentElement;
-      if (navigator.language && navigator.language.toLowerCase().indexOf("ja") === 0) {
-        root.classList.add("is-ja");
-        btn.textContent = "EN";
+  (function () {
+    "use strict";
+
+    var MATERIALS = [
+      { id: "cosmos", name: "COSMOS", tier: "ELEGANCE", bg: "constellation_3d", swatch: "radial-gradient(circle at 36% 32%, #ffffff, #68d0ff 28%, #2a4ae8 64%, #06091e 94%)" },
+      { id: "mercury", name: "MERCURY", tier: "ELEGANCE", bg: "studio_vignette", swatch: "radial-gradient(circle at 32% 28%, #ffffff, #c2ccd9 32%, #505a6b 65%, #0e1218 94%)" },
+      { id: "aqua", name: "AQUA", tier: "ELEGANCE", bg: "caustics", swatch: "radial-gradient(circle at 34% 28%, #ebfbff, #6cc6eb 48%, #164460 82%, #05131f 96%)" },
+      { id: "nixie", name: "NIXIE", tier: "REWARD", bg: "studio_vignette", swatch: "radial-gradient(circle at 34% 28%, #fff4d6, #ff6e1a 56%, #330c00 94%)" },
+      { id: "astrolabe", name: "ASTROLABE", tier: "REWARD", bg: "celestial_drift", swatch: "radial-gradient(circle at 34% 28%, #fff6dc, #c49b4b 60%, #241808 94%)" },
+      { id: "flow", name: "FLOW", tier: "REWARD", bg: "time_flow", swatch: "radial-gradient(circle at 34% 28%, #f5ebd4, #8ca4c4 62%, #0e192c 94%)" },
+      { id: "plain", name: "PLAIN", tier: "FREE", bg: "pure_black", swatch: "radial-gradient(circle at 34% 28%, #d6d2c9, #545861 68%, #16181e 94%)" }
+    ];
+
+    var I18N = {
+      ja: {
+        tagline: "1日86,400秒を静謐な砂時計へ",
+        openLiveBtn: "実機砂時計をライブ体験 →",
+        jumpTestBtn: "先行プレイ ↓",
+        closeLiveBtn: "閉じる ×",
+        nextMatBtn: "次の素材 →",
+        flipBtn: "↻ 反転",
+        craftEyebrow: "CRAFTSMANSHIP",
+        craftTitle: "1日を造形する、4つの設計",
+        craftLead: "数字を追うだけの時計から、<br>時間の重みと美しさを眺める器へ。",
+        p1Title: "86,400秒を体積で刻む",
+        p1Body: "0時から24時まで、1日の経過を<br>3D体積保存の砂時計でリアルタイム描写。<br>残された今日の時間が、ひと目で伝わります。",
+        p2Title: "7つの質感と4つのガラス造形",
+        p2Body: "宇宙星雲・液体水銀・ニキシー管・天球儀・深海光など7素材。<br>4種のガラス造形と8種の空間背景を<br>自在に組み合わせられます。",
+        p3Title: "自由レイアウトと砂時計タイマー",
+        p3Body: "縦画面・横画面それぞれで、<br>砂時計と時計表示の位置や大きさを自由に配置。<br>集中作業に使える砂時計タイマーも内蔵しています。",
+        p4Title: "常時表示と有機ELへの配慮",
+        p4Body: "画面スリープ抑止・調光ディマー・微細ピクセルシフトを搭載。<br>完全オフライン動作で、<br>静かなデスククロックとして機能します。",
+        edEyebrow: "EDITIONS",
+        edTitle: "無料で始めて、買い切りで永久解放",
+        edLead: "基本機能は無料。48時間の無料トライアルで全素材を試してから、買い切りで永久解放できます。",
+        edFreeTitle: "無料版",
+        edFree1: "24時間砂時計デスククロック",
+        edFree2: "PLAIN マテリアル＋2種の背景",
+        edFree3: "動画視聴で48時間すべての素材を体験可能",
+        edFree4: "完全オフライン・アカウント登録不要",
+        edPro1: "全7マテリアル・4ガラス形状・8背景を永久解放",
+        edPro2: "砂時計タイマー＆縦横独立の自由レイアウト",
+        edPro3: "アプリ内の全広告を永久に非表示",
+        edPro4: "サブスクなし・1回限りの買い切り",
+        ctaEyebrow: "EARLY ACCESS · クローズドテスト",
+        ctaTitle: "Android 先行プレイに参加する",
+        ctaLead: "現在 Google Play クローズドテスト実施中です。<br>2ステップですぐにお試しいただけます。",
+        ctaNote: "初回のみ STEP 1 のGoogleグループへ参加したあと、<br>STEP 2 から「テスターになる」をタップして<br>Google Play よりダウンロードしてください。",
+        step1Btn: "STEP 1 · 先行プレイに登録 — Googleグループへ参加",
+        step2Btn: "STEP 2 · 登録後DL — Google Play で入手 →",
+        qrLabel: "STEP 2 登録後DL",
+        linkPortal: "盆栽企画 公式ポータル",
+        linkPrivacy: "プライバシーポリシー",
+        linkTerms: "利用規約",
+        mat: {
+          cosmos: "星屑と深宇宙の星雲が静かに降り積もる、深淵の宇宙砂時計。",
+          mercury: "鏡面のように周囲を映す液体水銀が、重厚な雫となって時を刻む。",
+          aqua: "揺らめく水光と泡がガラスの中で呼吸する、透明感あふれる深海モデル。",
+          nixie: "真空管の温かいオレンジの光で秒数を灯す、ヴィンテージ電子時計。",
+          astrolabe: "真鍮と星図が回転しながら時を告げる、古天文学の精密儀器。",
+          flow: "穏やかな砂丘と淡い光が流れる、ミニマルで上品なモダンモデル。",
+          plain: "余計な装飾を削ぎ落とした、純粋なモノクロームの標準モデル。"
+        }
+      },
+      en: {
+        tagline: "One day. 86,400 seconds sculpted inside a single living hourglass.",
+        openLiveBtn: "EXPERIENCE LIVE ENGINE →",
+        jumpTestBtn: "EARLY ACCESS ↓",
+        closeLiveBtn: "CLOSE ×",
+        nextMatBtn: "NEXT MATERIAL →",
+        flipBtn: "↻ FLIP",
+        craftEyebrow: "CRAFTSMANSHIP",
+        craftTitle: "THE ARCHITECTURE OF A SINGLE DAY",
+        craftLead: "Beyond reading numbers — a quiet horological instrument that lets you feel time pass.",
+        p1Title: "86,400 Seconds in True Volume",
+        p1Body: "From midnight to midnight, watch the day flow through 3D volume-preserving hourglass physics so remaining time is felt at a glance.",
+        p2Title: "7 Living Materials × 4 Glass Forms",
+        p2Body: "Pair Cosmos, Mercury, Aqua, Nixie, Astrolabe, Flow, and Plain with 4 sculpted glass forms and 8 atmospheric backgrounds.",
+        p3Title: "Free Layout & Precision Timer",
+        p3Body: "Position and scale the hourglass and clock independently for portrait and landscape, plus a built-in hourglass focus timer.",
+        p4Title: "Built for Permanent Desk Display",
+        p4Body: "Keep-awake support, perceptual dimmer, and subtle OLED pixel shift — 100% offline with zero account required.",
+        edEyebrow: "EDITIONS",
+        edTitle: "START FREE, UNLOCK FOREVER",
+        edLead: "Begin free, try every material for 48 hours via reward trial, or unlock everything permanently with a single purchase.",
+        edFreeTitle: "FREE",
+        edFree1: "24-hour hourglass desk clock",
+        edFree2: "PLAIN material plus 2 backgrounds",
+        edFree3: "48-hour full trial of all materials via optional reward",
+        edFree4: "100% offline with zero account registration",
+        edPro1: "Permanent unlock for all 7 materials, 4 glass forms, and 8 backgrounds",
+        edPro2: "Hourglass timer plus independent portrait & landscape free layout",
+        edPro3: "Zero ads forever across the entire app",
+        edPro4: "One-time purchase — no subscription",
+        ctaEyebrow: "EARLY ACCESS · CLOSED TEST",
+        ctaTitle: "JOIN THE ANDROID CLOSED TEST",
+        ctaLead: "Now in Google Play Closed Testing. Install on Android in two quick steps.",
+        ctaNote: "First join our Google Group in STEP 1, then open STEP 2 and tap Become a Tester to download from Google Play.",
+        step1Btn: "STEP 1 · Register Early Access — Join Google Group",
+        step2Btn: "STEP 2 · Download on Google Play →",
+        qrLabel: "STEP 2 DOWNLOAD QR",
+        linkPortal: "Official Portal",
+        linkPrivacy: "Privacy Policy",
+        linkTerms: "Terms of Service",
+        mat: {
+          cosmos: "Stardust and deep-space nebulae cascading softly through the glass.",
+          mercury: "Mirror-like liquid mercury falling in heavy, luminous metallic drops.",
+          aqua: "Luminous caustics and rising micro-bubbles breathing inside crystal glass.",
+          nixie: "Warm vacuum-tube amber filaments illuminating every passing second.",
+          astrolabe: "Rotating brass celestial rings inspired by antique astronomical instruments.",
+          flow: "Gentle luminous sand drifting with calm, contemporary restraint.",
+          plain: "Pure monochrome minimalism stripped back to pure form and time."
+        }
+      },
+      de: {
+        tagline: "Ein Tag. 86.400 Sekunden, geformt in einer einzigen lebendigen Sanduhr.",
+        openLiveBtn: "LIVE-ENGINE ERLEBEN →",
+        jumpTestBtn: "FRÜHZUGANG ↓",
+        closeLiveBtn: "SCHLIESSEN ×",
+        nextMatBtn: "NÄCHSTES MATERIAL →",
+        flipBtn: "↻ WENDEN",
+        craftEyebrow: "HANDWERKSKUNST",
+        craftTitle: "DIE ARCHITEKTUR EINES TAGES",
+        craftLead: "Mehr als Ziffern lesen — ein ruhiges Zeitmessinstrument, das den Lauf der Zeit spürbar macht.",
+        p1Title: "86.400 Sekunden in echtem Volumen",
+        p1Body: "Von Mitternacht bis Mitternacht fließt der Tag mit präziser 3D-Volumenphysik, sodass die verbleibende Zeit auf einen Blick greifbar wird.",
+        p2Title: "7 lebendige Materialien × 4 Glasformen",
+        p2Body: "Kombiniere Cosmos, Mercury, Aqua, Nixie, Astrolabe, Flow und Plain frei mit 4 Glasformen und 8 atmosphärischen Hintergründen.",
+        p3Title: "Freies Layout & Präzisionstimer",
+        p3Body: "Positioniere und skaliere Sanduhr und Uhrzeit getrennt für Hoch- und Querformat — inklusive integriertem Sanduhr-Fokustimer.",
+        p4Title: "Für den dauerhaften Schreibtischbetrieb",
+        p4Body: "Daueranzeige ohne Ruhezustand, sanfter Dimmer und subtiler OLED-Pixelschutz — 100 % offline und ganz ohne Konto.",
+        edEyebrow: "EDITIONEN",
+        edTitle: "KOSTENLOS STARTEN, DAUERHAFT FREISCHALTEN",
+        edLead: "Starte kostenlos, teste alle Materialien 48 Stunden lang oder schalte die Vollversion einmalig und dauerhaft frei.",
+        edFreeTitle: "KOSTENLOS",
+        edFree1: "24-Stunden-Sanduhr-Tischuhr",
+        edFree2: "PLAIN-Material plus 2 Hintergründe",
+        edFree3: "48-Stunden-Volltest aller Materialien per optionalem Reward",
+        edFree4: "100 % offline, ohne Registrierung",
+        edPro1: "Dauerhafte Freischaltung aller 7 Materialien, 4 Glasformen und 8 Hintergründe",
+        edPro2: "Sanduhr-Timer plus freies Hoch- und Querformat-Layout",
+        edPro3: "Für immer werbefrei in der gesamten App",
+        edPro4: "Einmalkauf — kein Abonnement",
+        ctaEyebrow: "FRÜHZUGANG · GESCHLOSSENER TEST",
+        ctaTitle: "AM ANDROID-TEST TEILNEHMEN",
+        ctaLead: "Derzeit im geschlossenen Google-Play-Test. In zwei kurzen Schritten auf Android installierbar.",
+        ctaNote: "Tritt zuerst in SCHRITT 1 unserer Google-Gruppe bei, öffne dann SCHRITT 2 und tippe auf Tester werden, um die App bei Google Play herunterzuladen.",
+        step1Btn: "SCHRITT 1 · Frühzugang — Google-Gruppe beitreten",
+        step2Btn: "SCHRITT 2 · Bei Google Play herunterladen →",
+        qrLabel: "SCHRITT 2 QR",
+        linkPortal: "Offizielles Portal",
+        linkPrivacy: "Datenschutz",
+        linkTerms: "Nutzungsbedingungen",
+        mat: {
+          cosmos: "Sternenstaub und tiefe Weltraumnebel rieseln lautlos durch das Glas.",
+          mercury: "Spiegelndes flüssiges Quecksilber fällt in schweren, glänzenden Tropfen.",
+          aqua: "Schimmernde Wasserlichter und feine Blasen atmen im Kristallglas.",
+          nixie: "Warme bernsteinfarbene Glühfäden im Stil klassischer Nixie-Röhren.",
+          astrolabe: "Rotierende Messingringe, inspiriert von historischen Himmelsinstrumenten.",
+          flow: "Sanft leuchtender Sand in moderner, ruhiger Zurückhaltung.",
+          plain: "Reiner monochromer Minimalismus — konzentriert auf Form und Zeit."
+        }
+      },
+      fr: {
+        tagline: "Une journée. 86 400 secondes sculptées dans un sablier vivant.",
+        openLiveBtn: "ESSAYER LE MOTEUR EN DIRECT →",
+        jumpTestBtn: "ACCÈS ANTICIPÉ ↓",
+        closeLiveBtn: "FERMER ×",
+        nextMatBtn: "MATIÈRE SUIVANTE →",
+        flipBtn: "↻ RETOURNER",
+        craftEyebrow: "SAVOIR-FAIRE",
+        craftTitle: "L'ARCHITECTURE D'UNE JOURNÉE",
+        craftLead: "Plus qu'une horloge numérique — un instrument horloger apaisant qui donne corps au temps.",
+        p1Title: "86 400 secondes en volume réel",
+        p1Body: "De minuit à minuit, chaque seconde s'écoule selon une physique volumétrique fidèle pour ressentir le temps restant d'un seul regard.",
+        p2Title: "7 matières vivantes × 4 verres",
+        p2Body: "Associez Cosmos, Mercure, Aqua, Nixie, Astrolabe, Flow et Plain à 4 formes de verre et 8 ambiances lumineuses.",
+        p3Title: "Mise en page libre et minuteur",
+        p3Body: "Ajustez librement la position et la taille en portrait comme en paysage, avec un minuteur sablier intégré.",
+        p4Title: "Conçu pour votre bureau",
+        p4Body: "Écran toujours actif, variateur doux et protection OLED par décalage subtil — 100 % hors ligne et sans compte.",
+        edEyebrow: "ÉDITIONS",
+        edTitle: "ESSAYEZ GRATUITEMENT, DÉBLOQUEZ À VIE",
+        edLead: "Commencez gratuitement, testez toutes les matières pendant 48 h, ou passez à l'édition complète en un achat unique.",
+        edFreeTitle: "GRATUIT",
+        edFree1: "Horloge de bureau sablier 24 heures",
+        edFree2: "Matière PLAIN et 2 arrière-plans",
+        edFree3: "Essai complet 48 h de toutes les matières",
+        edFree4: "100 % hors ligne, sans inscription",
+        edPro1: "Accès permanent aux 7 matières, 4 verres et 8 ambiances",
+        edPro2: "Minuteur sablier et mise en page libre portrait et paysage",
+        edPro3: "Zéro publicité à vie dans toute l'application",
+        edPro4: "Achat unique — aucun abonnement",
+        ctaEyebrow: "ACCÈS ANTICIPÉ · TEST FERMÉ",
+        ctaTitle: "REJOINDRE LE TEST FERMÉ ANDROID",
+        ctaLead: "Actuellement en test fermé sur Google Play. Installez l'application en deux étapes simples.",
+        ctaNote: "Rejoignez d'abord notre groupe Google à l'ÉTAPE 1, puis ouvrez l'ÉTAPE 2 et appuyez sur Devenir testeur pour télécharger sur Google Play.",
+        step1Btn: "ÉTAPE 1 · S'inscrire — Rejoindre le groupe Google",
+        step2Btn: "ÉTAPE 2 · Télécharger sur Google Play →",
+        qrLabel: "QR ÉTAPE 2",
+        linkPortal: "Portail Officiel",
+        linkPrivacy: "Confidentialité",
+        linkTerms: "Conditions",
+        mat: {
+          cosmos: "Poussière d'étoiles et nébuleuses profondes s'écoulant en silence.",
+          mercury: "Mercure liquide à reflets miroir tombant en gouttes denses.",
+          aqua: "Reflets aquatiques et fines bulles vibrant dans un verre cristallin.",
+          nixie: "Filaments ambrés chaleureux inspirés des tubes électroniques vintage.",
+          astrolabe: "Anneaux célestes en laiton inspirés des instruments astronomiques anciens.",
+          flow: "Sable lumineux fluide à l'esthétique moderne et apaisante.",
+          plain: "Minimalisme monochrome pur centré sur la forme et le temps."
+        }
+      },
+      es: {
+        tagline: "Un día. 86.400 segundos esculpidos en un reloj de arena vivo.",
+        openLiveBtn: "PROBAR MOTOR EN VIVO →",
+        jumpTestBtn: "ACCESO ANTICIPADO ↓",
+        closeLiveBtn: "CERRAR ×",
+        nextMatBtn: "SIGUIENTE MATERIAL →",
+        flipBtn: "↻ GIRAR",
+        craftEyebrow: "ARTESANÍA",
+        craftTitle: "LA ARQUITECTURA DE UN DÍA",
+        craftLead: "Más allá de leer números: un reloj de escritorio sereno para contemplar el paso del tiempo.",
+        p1Title: "86.400 segundos en volumen real",
+        p1Body: "De medianoche a medianoche, el día fluye con física volumétrica real para percibir el tiempo restante de un vistazo.",
+        p2Title: "7 materiales vivos × 4 cristales",
+        p2Body: "Combina Cosmos, Mercurio, Aqua, Nixie, Astrolabio, Flow y Plain con 4 formas de cristal y 8 fondos atmosféricos.",
+        p3Title: "Diseño libre y temporizador",
+        p3Body: "Coloca y escala el reloj libremente en vertical u horizontal, junto a un temporizador de arena integrado.",
+        p4Title: "Pensado para tu escritorio",
+        p4Body: "Pantalla siempre activa, atenuador suave y cuidado OLED con desplazamiento sutil — 100 % sin conexión y sin cuenta.",
+        edEyebrow: "EDICIONES",
+        edTitle: "EMPIEZA GRATIS, DESBLOQUEA PARA SIEMPRE",
+        edLead: "Empieza gratis, prueba todos los materiales 48 horas o desbloquea la experiencia completa con un pago único.",
+        edFreeTitle: "GRATIS",
+        edFree1: "Reloj de escritorio de arena 24 horas",
+        edFree2: "Material PLAIN y 2 fondos",
+        edFree3: "Prueba completa de 48 horas con todos los materiales",
+        edFree4: "100 % sin conexión y sin registro",
+        edPro1: "Acceso permanente a 7 materiales, 4 cristales y 8 fondos",
+        edPro2: "Temporizador de arena y diseño libre vertical y horizontal",
+        edPro3: "Cero anuncios para siempre en toda la app",
+        edPro4: "Compra única — sin suscripciones",
+        ctaEyebrow: "ACCESO ANTICIPADO · PRUEBA CERRADA",
+        ctaTitle: "ÚNETE A LA PRUEBA CERRADA EN ANDROID",
+        ctaLead: "En prueba cerrada en Google Play. Instálala en Android en dos pasos rápidos.",
+        ctaNote: "Primero únete al grupo de Google en el PASO 1; luego abre el PASO 2 y pulsa Convertirse en tester para descargar desde Google Play.",
+        step1Btn: "PASO 1 · Registrarse — Unirse al grupo de Google",
+        step2Btn: "PASO 2 · Descargar en Google Play →",
+        qrLabel: "QR PASO 2",
+        linkPortal: "Portal Oficial",
+        linkPrivacy: "Privacidad",
+        linkTerms: "Términos",
+        mat: {
+          cosmos: "Polvo estelar y nebulosas profundas cayendo suavemente en el cristal.",
+          mercury: "Mercurio líquido con brillo espejo descendiendo en gotas densas.",
+          aqua: "Destellos acuáticos y microburbujas respirando en cristal transparente.",
+          nixie: "Filamentos cálidos color ámbar inspirados en válvulas vintage.",
+          astrolabe: "Anillos celestes de latón inspirados en instrumentos astronómicos clásicos.",
+          flow: "Arena luminosa serena de estética contemporánea y limpia.",
+          plain: "Minimalismo monocromo puro centrado en la forma y el tiempo."
+        }
+      },
+      pt: {
+        tagline: "Um dia. 86.400 segundos esculpidos em uma ampulheta viva.",
+        openLiveBtn: "VER MOTOR AO VIVO →",
+        jumpTestBtn: "ACESSO ANTECIPADO ↓",
+        closeLiveBtn: "FECHAR ×",
+        nextMatBtn: "PRÓXIMO MATERIAL →",
+        flipBtn: "↻ VIRAR",
+        craftEyebrow: "ARTESANATO",
+        craftTitle: "A ARQUITETURA DE UM DIA",
+        craftLead: "Mais do que ler números — um relógio de mesa sereno para sentir o tempo passar.",
+        p1Title: "86.400 segundos em volume real",
+        p1Body: "Da meia-noite à meia-noite, o dia flui com física volumétrica real para mostrar o tempo restante em um instante.",
+        p2Title: "7 materiais vivos × 4 vidros",
+        p2Body: "Combine Cosmos, Mercúrio, Aqua, Nixie, Astrolábio, Flow e Plain com 4 formatos de vidro e 8 fundos atmosféricos.",
+        p3Title: "Layout livre e temporizador",
+        p3Body: "Ajuste posição e tamanho separadamente no retrato e na paisagem, com temporizador de ampulheta integrado.",
+        p4Title: "Feito para a sua mesa",
+        p4Body: "Tela sempre ativa, dimmer suave e cuidado OLED com deslocamento sutil — 100% offline e sem cadastro.",
+        edEyebrow: "EDIÇÕES",
+        edTitle: "COMECE GRÁTIS, DESBLOQUEIE PARA SEMPRE",
+        edLead: "Comece gratuitamente, teste todos os materiais por 48 horas ou libere tudo para sempre com compra única.",
+        edFreeTitle: "GRÁTIS",
+        edFree1: "Relógio de mesa ampulheta de 24 horas",
+        edFree2: "Material PLAIN e 2 fundos",
+        edFree3: "Teste completo de 48 horas com todos os materiais",
+        edFree4: "100% offline e sem criar conta",
+        edPro1: "Acesso vitalício a 7 materiais, 4 formatos de vidro e 8 fundos",
+        edPro2: "Temporizador de ampulheta e layout livre retrato e paisagem",
+        edPro3: "Zero anúncios para sempre em todo o app",
+        edPro4: "Compra única — sem assinatura",
+        ctaEyebrow: "ACESSO ANTECIPADO · TESTE FECHADO",
+        ctaTitle: "PARTICIPE DO TESTE FECHADO NO ANDROID",
+        ctaLead: "Em teste fechado no Google Play. Instale no Android em dois passos rápidos.",
+        ctaNote: "Primeiro entre no grupo do Google no PASSO 1; depois abra o PASSO 2 e toque em Participar dos testes para baixar no Google Play.",
+        step1Btn: "PASSO 1 · Registrar acesso — Entrar no grupo do Google",
+        step2Btn: "PASSO 2 · Baixar no Google Play →",
+        qrLabel: "QR PASSO 2",
+        linkPortal: "Portal Oficial",
+        linkPrivacy: "Privacidade",
+        linkTerms: "Termos",
+        mat: {
+          cosmos: "Poeira estelar e nebulosas profundas caindo suavemente no cristal.",
+          mercury: "Mercúrio líquido espelhado descendo em gotas metálicas densas.",
+          aqua: "Reflexos aquáticos e microbolhas respirando em vidro cristalino.",
+          nixie: "Filamentos âmbar aconchegantes inspirados em válvulas vintage.",
+          astrolabe: "Anéis celestes de latão inspirados em antigos instrumentos astronômicos.",
+          flow: "Areia luminosa tranquila de estética contemporânea e elegante.",
+          plain: "Minimalismo monocromático puro focado na forma e no tempo."
+        }
       }
-      btn.addEventListener("click", function () {
-        var isJa = root.classList.toggle("is-ja");
-        btn.textContent = isJa ? "EN" : "JP";
+    };
+
+    var currentLang = "ja";
+    var activeMatIdx = 0;
+    var activeForm = "classic";
+    var renderer = null;
+    var liveModalOpen = false;
+
+    function detectInitialLang() {
+      try {
+        var saved = localStorage.getItem("chronos86400_hp_lang");
+        if (saved && I18N[saved]) return saved;
+      } catch (e) {}
+      var nav = (navigator.language || "en").toLowerCase();
+      if (nav.indexOf("ja") === 0) return "ja";
+      if (nav.indexOf("de") === 0) return "de";
+      if (nav.indexOf("fr") === 0) return "fr";
+      if (nav.indexOf("es") === 0) return "es";
+      if (nav.indexOf("pt") === 0) return "pt";
+      return "en";
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) lang = "en";
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem("chronos86400_hp_lang", lang); } catch (e) {}
+      var dict = I18N[lang];
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < nodes.length; i++) {
+        var key = nodes[i].getAttribute("data-i18n");
+        if (dict[key] !== undefined) nodes[i].innerHTML = dict[key];
+      }
+      var langBtns = document.querySelectorAll(".lang-btn");
+      for (var j = 0; j < langBtns.length; j++) {
+        langBtns[j].classList.toggle("active", langBtns[j].getAttribute("data-lang") === lang);
+      }
+      updateActiveMatText();
+    }
+
+    function updateActiveMatText() {
+      var m = MATERIALS[activeMatIdx];
+      var titleEl = document.getElementById("activeMatTitle");
+      var tierEl = document.getElementById("activeMatTier");
+      var descEl = document.getElementById("activeMatDesc");
+      var modalLbl = document.getElementById("liveModalLabel");
+      if (titleEl) titleEl.textContent = m.name;
+      if (tierEl) tierEl.textContent = m.tier;
+      if (modalLbl) modalLbl.textContent = "86400 CHRONOS · " + m.name;
+      if (descEl) {
+        var matDict = (I18N[currentLang] && I18N[currentLang].mat) || I18N.en.mat;
+        descEl.textContent = matDict[m.id] || "";
+      }
+    }
+
+    var lBtns = document.querySelectorAll(".lang-btn");
+    for (var i = 0; i < lBtns.length; i++) {
+      lBtns[i].addEventListener("click", function () {
+        applyLanguage(this.getAttribute("data-lang"));
       });
-    })();
+    }
+
+    // Orbiting Planetary Material Spheres (Zero Cards)
+    var ringEl = document.getElementById("planetRing");
+    var viewportEl = document.getElementById("planetViewport");
+    var orbEls = [];
+    var stepAngle = 360 / MATERIALS.length;
+    var orbitAngle = 0;
+    var targetAngle = null;
+    var velocity = 0;
+    var isDragging = false;
+    var lastX = 0;
+    var dragDistance = 0;
+    var isHovering = false;
+
+    MATERIALS.forEach(function (m, idx) {
+      var orb = document.createElement("button");
+      orb.type = "button";
+      orb.className = "planet-orb" + (idx === 0 ? " is-active" : "");
+      orb.style.background = m.swatch;
+      orb.setAttribute("aria-label", m.name);
+      orb.title = m.name;
+      orb.addEventListener("click", function () {
+        if (dragDistance > 8) return;
+        selectMaterial(idx, true);
+      });
+      ringEl.appendChild(orb);
+      orbEls.push(orb);
+    });
+
+    function selectMaterial(idx, snapOrbit) {
+      activeMatIdx = ((idx % MATERIALS.length) + MATERIALS.length) % MATERIALS.length;
+      for (var k = 0; k < orbEls.length; k++) {
+        orbEls[k].classList.toggle("is-active", k === activeMatIdx);
+      }
+      if (snapOrbit) {
+        var desired = -activeMatIdx * stepAngle;
+        var diff = ((desired - orbitAngle + 540) % 360) - 180;
+        targetAngle = orbitAngle + diff;
+        velocity = 0;
+      }
+      updateActiveMatText();
+      syncRendererOptions();
+    }
+
+    function renderPlanets() {
+      var radius = Math.max(105, Math.min(185, viewportEl.clientWidth * 0.34));
+      ringEl.style.transform = "rotateX(-14deg)";
+      for (var k = 0; k < orbEls.length; k++) {
+        var deg = k * stepAngle + orbitAngle;
+        var rad = (deg * Math.PI) / 180;
+        var cosV = Math.cos(rad);
+        var scale = 0.56 + 0.56 * ((cosV + 1) * 0.5);
+        var opacity = 0.32 + 0.68 * Math.max(0, (cosV + 0.4) / 1.4);
+        orbEls[k].style.transform =
+          "rotateY(" + deg.toFixed(2) + "deg) translateZ(" + radius.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+        orbEls[k].style.opacity = opacity.toFixed(3);
+        orbEls[k].style.zIndex = String(Math.round((cosV + 1) * 100));
+      }
+    }
+
+    viewportEl.addEventListener("mouseenter", function () { isHovering = true; });
+    viewportEl.addEventListener("mouseleave", function () { isHovering = false; });
+    viewportEl.addEventListener("pointerdown", function (e) {
+      isDragging = true;
+      lastX = e.clientX;
+      dragDistance = 0;
+      targetAngle = null;
+      velocity = 0;
+      try { viewportEl.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    viewportEl.addEventListener("pointermove", function (e) {
+      if (!isDragging) return;
+      var dx = e.clientX - lastX;
+      lastX = e.clientX;
+      dragDistance += Math.abs(dx);
+      orbitAngle += dx * 0.45;
+      velocity = dx * 0.45;
+    });
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      if (dragDistance > 8) {
+        var projected = orbitAngle + velocity * 5;
+        selectMaterial(Math.round(-projected / stepAngle), true);
+      }
+    }
+    viewportEl.addEventListener("pointerup", endDrag);
+    viewportEl.addEventListener("pointercancel", endDrag);
+
+    // Live Real-Engine Modal
+    var liveModal = document.getElementById("liveModal");
+    var canvas = document.getElementById("liveHourglass");
+
+    function ensureRenderer() {
+      if (renderer || !canvas || !window.App86400Renderer || !window.App86400Renderer.HourglassRenderer) return;
+      var m = MATERIALS[activeMatIdx];
+      renderer = new window.App86400Renderer.HourglassRenderer(canvas, {
+        skin: m.id,
+        background: m.bg,
+        mode: "clock",
+        scale: 1.0,
+        readoutScale: 1.0,
+        dimmer: 100,
+        ecoMode: false,
+        cosmosHue: 205,
+        glassForm: activeForm,
+        bottomOffset: 0,
+        oledShift: false,
+        showDigitalTime: true,
+        showDate: false,
+        displayMode: "both"
+      });
+    }
+
+    function syncRendererOptions() {
+      if (!renderer || typeof renderer.setOptions !== "function") return;
+      var m = MATERIALS[activeMatIdx];
+      renderer.setOptions({
+        skin: m.id,
+        background: m.bg,
+        glassForm: activeForm
+      });
+    }
+
+    document.getElementById("btnOpenLive").addEventListener("click", function () {
+      liveModal.classList.add("open");
+      liveModal.setAttribute("aria-hidden", "false");
+      liveModalOpen = true;
+      ensureRenderer();
+      syncRendererOptions();
+      if (renderer && typeof renderer.resize === "function") {
+        setTimeout(function () { renderer.resize(); }, 20);
+      }
+    });
+
+    document.getElementById("btnCloseLive").addEventListener("click", function () {
+      liveModal.classList.remove("open");
+      liveModal.setAttribute("aria-hidden", "true");
+      liveModalOpen = false;
+    });
+
+    document.getElementById("btnNextLiveMat").addEventListener("click", function () {
+      selectMaterial(activeMatIdx + 1, true);
+    });
+
+    document.getElementById("btnFlip").addEventListener("click", function () {
+      if (renderer && typeof renderer.triggerMidnightTest === "function") {
+        renderer.triggerMidnightTest();
+      }
+    });
+
+    var formBtns = document.querySelectorAll(".live-modal-controls [data-form]");
+    for (var f = 0; f < formBtns.length; f++) {
+      formBtns[f].addEventListener("click", function () {
+        activeForm = this.getAttribute("data-form");
+        for (var j = 0; j < formBtns.length; j++) {
+          formBtns[j].classList.toggle("active", formBtns[j] === this);
+        }
+        syncRendererOptions();
+      });
+    }
+
+    window.addEventListener("resize", function () {
+      if (liveModalOpen && renderer && typeof renderer.resize === "function") {
+        renderer.resize();
+      }
+    });
+
+    // Main Animation Loop
+    var lastTs = performance.now();
+    var secValEl = document.getElementById("liveSecVal");
+    var lastDisplayedSec = -1;
+
+    function tick(nowMs) {
+      var dt = Math.min(0.05, Math.max(0.001, (nowMs - lastTs) / 1000));
+      lastTs = nowMs;
+
+      var nowDate = new Date();
+      var elapsedSec =
+        nowDate.getHours() * 3600 +
+        nowDate.getMinutes() * 60 +
+        nowDate.getSeconds();
+      var remainingSec = Math.max(0, 86400 - elapsedSec);
+      if (remainingSec !== lastDisplayedSec) {
+        lastDisplayedSec = remainingSec;
+        if (secValEl) secValEl.textContent = remainingSec.toLocaleString("en-US");
+      }
+
+      if (!isDragging && !liveModalOpen) {
+        if (targetAngle !== null) {
+          var delta = targetAngle - orbitAngle;
+          if (Math.abs(delta) < 0.08) {
+            orbitAngle = targetAngle;
+            targetAngle = null;
+          } else {
+            orbitAngle += delta * Math.min(1, dt * 8.5);
+          }
+        } else if (!isHovering) {
+          orbitAngle -= dt * 11;
+          var frontIdx = ((Math.round(-orbitAngle / stepAngle) % MATERIALS.length) + MATERIALS.length) % MATERIALS.length;
+          if (frontIdx !== activeMatIdx) {
+            activeMatIdx = frontIdx;
+            for (var c = 0; c < orbEls.length; c++) {
+              orbEls[c].classList.toggle("is-active", c === activeMatIdx);
+            }
+            updateActiveMatText();
+            syncRendererOptions();
+          }
+        }
+      }
+      renderPlanets();
+
+      if (liveModalOpen && renderer && typeof renderer.render === "function") {
+        renderer.render(nowDate, nowMs, dt, nowDate.getMilliseconds() / 1000);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    applyLanguage(detectInitialLang());
+    renderPlanets();
+    requestAnimationFrame(tick);
+  })();
   </script>
 </body>
 </html>
