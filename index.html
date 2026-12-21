@@ -12,14 +12,14 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#050608" />
 
-  <!-- 2. Canonical & 6-Language hreflang -->
+  <!-- 2. Canonical -->
   <link rel="canonical" href="https://mizotan.github.io/86400/" />
-  <link rel="alternate" hreflang="ja" href="https://mizotan.github.io/86400/" />
-  <link rel="alternate" hreflang="en" href="https://mizotan.github.io/86400/" />
-  <link rel="alternate" hreflang="de" href="https://mizotan.github.io/86400/" />
-  <link rel="alternate" hreflang="fr" href="https://mizotan.github.io/86400/" />
-  <link rel="alternate" hreflang="es" href="https://mizotan.github.io/86400/" />
-  <link rel="alternate" hreflang="pt" href="https://mizotan.github.io/86400/" />
+  <link rel="alternate" hreflang="ja" href="https://mizotan.github.io/86400/?lang=ja" />
+  <link rel="alternate" hreflang="en" href="https://mizotan.github.io/86400/?lang=en" />
+  <link rel="alternate" hreflang="de" href="https://mizotan.github.io/86400/?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://mizotan.github.io/86400/?lang=fr" />
+  <link rel="alternate" hreflang="es" href="https://mizotan.github.io/86400/?lang=es" />
+  <link rel="alternate" hreflang="pt" href="https://mizotan.github.io/86400/?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="https://mizotan.github.io/86400/" />
 
   <!-- 3. Icons -->
@@ -45,6 +45,7 @@
   <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:locale:alternate" content="pt_BR" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@robobonsai">
   <meta name="twitter:url" content="https://mizotan.github.io/86400/" />
   <meta name="twitter:title" content="86400 Chronos — 24-Hour Hourglass Desk Clock" />
   <meta name="twitter:description" content="One day. 86,400 seconds. Seven living materials sculpted inside four glass forms." />
@@ -53,28 +54,41 @@
 
   <!-- 5. JSON-LD Structured Data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "86400 Chronos",
-    "alternateName": "86400 Chronos — Hourglass Desk Clock",
-    "url": "https://mizotan.github.io/86400/",
-    "image": "https://mizotan.github.io/86400/1024x500.png",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Android",
-    "description": "A 24-hour hourglass desk clock visualizing 86,400 seconds of the day with 7 living materials, 4 glass forms, 8 backgrounds, free layout, and an integrated hourglass timer.",
-    "inLanguage": ["ja", "en", "de", "fr", "es", "pt"],
-    "author": {
-      "@type": "Organization",
-      "name": "BONSAI PROJECT",
-      "url": "https://mizotan.github.io/bonsaiproject/"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "JPY"
-    }
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "86400 Chronos",
+  "alternateName": "86400 Chronos — Hourglass Desk Clock",
+  "url": "https://mizotan.github.io/86400/",
+  "image": "https://mizotan.github.io/86400/1024x500.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android",
+  "description": "A 24-hour hourglass desk clock visualizing 86,400 seconds of the day with 7 living materials, 4 glass forms, 8 backgrounds, free layout, and an integrated hourglass timer.",
+  "inLanguage": [
+    "ja",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "pt"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "BONSAI PROJECT",
+    "url": "https://mizotan.github.io/bonsaiproject/",
+    "sameAs": [
+      "https://x.com/robobonsai",
+      "https://github.com/mizotan"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-12"
+}
   </script>
 
   <!-- 6. Typography -->
@@ -636,6 +650,107 @@
       .qr-minimal { align-items: flex-start; }
     }
   </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "BONSAI PROJECT 公式ポータル",
+      "item": "https://mizotan.github.io/bonsaiproject/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "86400 Chronos",
+      "item": "https://mizotan.github.io/86400/"
+    }
+  ]
+}
+  </script>
+
+  <style id="bonsai-faq-hairline">
+    .bonsai-faq-wrap {
+      max-width: 780px;
+      margin: 48px auto 32px;
+      padding: 0 20px;
+      color: inherit;
+    }
+    .bonsai-faq-title {
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid currentColor;
+    }
+    .bonsai-faq-item {
+      border-bottom: 1px solid rgba(128, 128, 128, 0.28);
+      padding: 12px 0;
+    }
+    .bonsai-faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .bonsai-faq-item summary::-webkit-details-marker { display: none; }
+    .bonsai-faq-item summary::after {
+      content: "+";
+      font-size: 1.05rem;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .bonsai-faq-item[open] summary::after { content: "−"; }
+    .bonsai-faq-item p {
+      margin: 10px 0 4px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      opacity: 0.85;
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is 86400 Chronos free to use on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. 86400 Chronos is free to download on Android with optional reward-unlocked themes and a one-time Elegance Unlock pass."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does 86400 Chronos work offline as a desk clock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The 24-hour hourglass physics simulation and ambient desk clock work offline with screen keep-awake support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I join the 86400 Chronos closed test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Join the official BONSAI PROJECT Google Group first, then open the Google Play closed-test opt-in link to install."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -774,7 +889,7 @@
             </div>
           </div>
           <div class="qr-minimal">
-            <img src="qr_86400.png" alt="86400 Chronos Google Play Closed Test QR" />
+            <img src="qr_86400.png" alt="86400 Chronos Google Play Closed Test QR"  loading="lazy" decoding="async" width="140" height="140"/>
             <span data-i18n="qrLabel">STEP 2 登録後DL</span>
           </div>
         </div>
@@ -782,11 +897,27 @@
     </section>
   </main>
 
-  <footer>
+  
+  <section class="bonsai-faq-wrap" aria-label="FAQ">
+    <h2 class="bonsai-faq-title">FAQ</h2>
+    <details class="bonsai-faq-item">
+      <summary>Is 86400 Chronos free to use on Android?</summary>
+      <p>Yes. 86400 Chronos is free to download on Android with optional reward-unlocked themes and a one-time Elegance Unlock pass.</p>
+    </details>
+    <details class="bonsai-faq-item">
+      <summary>Does 86400 Chronos work offline as a desk clock?</summary>
+      <p>Yes. The 24-hour hourglass physics simulation and ambient desk clock work offline with screen keep-awake support.</p>
+    </details>
+    <details class="bonsai-faq-item">
+      <summary>How can I join the 86400 Chronos closed test?</summary>
+      <p>Join the official BONSAI PROJECT Google Group first, then open the Google Play closed-test opt-in link to install.</p>
+    </details>
+  </section>
+<footer>
     <div class="wrap">
       <div class="footer-inner">
         <a class="footer-brand" href="https://mizotan.github.io/bonsaiproject/">
-          <img src="rogo.png" alt="BONSAI PROJECT Logo" />
+          <img src="rogo.png" alt="BONSAI PROJECT Logo"  loading="lazy" decoding="async" width="64" height="64"/>
           <span>BONSAI PROJECT</span>
         </a>
         <div class="footer-links">
@@ -1097,6 +1228,10 @@
     var activeMatIdx = 0;
 
     function detectInitialLang() {
+      try {
+        var urlLang = new URLSearchParams(window.location.search).get("lang");
+        if (urlLang && I18N[urlLang]) return urlLang;
+      } catch (e) {}
       try {
         var saved = localStorage.getItem("chronos86400_hp_lang");
         if (saved && I18N[saved]) return saved;
