@@ -734,33 +734,34 @@
     }
   </style>
 
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="faqJsonLd">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "ja",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is 86400 Chronos free to use on Android?",
+      "name": "86400 Chronos は Android で無料で使えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. 86400 Chronos is free to download on Android with optional reward-unlocked themes and a one-time Elegance Unlock pass."
+        "text": "はい。86400 Chronos は Android で基本無料でお使いいただけます。広告視聴による48時間トライアルや、買い切りの Elegance Unlock パスも任意でご利用いただけます。"
       }
     },
     {
       "@type": "Question",
-      "name": "Does 86400 Chronos work offline as a desk clock?",
+      "name": "オフラインでもデスククロックとして動作しますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The 24-hour hourglass physics simulation and ambient desk clock work offline with screen keep-awake support."
+        "text": "はい。24時間砂時計の物理シミュレーションと常時表示デスククロックは、画面スリープ防止機能を含めオフラインで動作します。"
       }
     },
     {
       "@type": "Question",
-      "name": "How can I join the 86400 Chronos closed test?",
+      "name": "86400 Chronos のクローズドテストにはどう参加できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Join the official BONSAI PROJECT Google Group first, then open the Google Play closed-test opt-in link to install."
+        "text": "まず STEP 1 の BONSAI PROJECT 公式 Google グループに参加し、続けて STEP 2 の Google Play クローズドテスト参加リンクからインストールしてください。"
       }
     }
   ]
@@ -913,8 +914,8 @@
   </main>
 
   
-  <section class="bonsai-faq-wrap" aria-label="FAQ">
-    <h2 class="bonsai-faq-title" data-i18n="faqTitle">FAQ</h2>
+  <section class="bonsai-faq-wrap" id="bonsaiFaqSection" aria-label="よくある質問">
+    <h2 class="bonsai-faq-title" data-i18n="faqTitle">よくある質問</h2>
     <details class="bonsai-faq-item">
       <summary data-i18n="faqQ1">86400 Chronos は Android で無料で使えますか？</summary>
       <p data-i18n="faqA1">はい。86400 Chronos は Android で基本無料でお使いいただけます。広告視聴による48時間トライアルや、買い切りの Elegance Unlock パスも任意でご利用いただけます。</p>
@@ -999,7 +1000,7 @@
         linkPrivacy: "プライバシーポリシー",
         linkTerms: "利用規約",
         linkLegal: "特商法表記・法務情報",
-        faqTitle: "FAQ",
+        faqTitle: "よくある質問",
         faqQ1: "86400 Chronos は Android で無料で使えますか？",
         faqA1: "はい。86400 Chronos は Android で基本無料でお使いいただけます。広告視聴による48時間トライアルや、買い切りの Elegance Unlock パスも任意でご利用いただけます。",
         faqQ2: "オフラインでもデスククロックとして動作しますか？",
@@ -1107,7 +1108,7 @@
         linkPrivacy: "Datenschutz",
         linkTerms: "Nutzungsbedingungen",
         linkLegal: "Rechtliche Hinweise",
-        faqTitle: "FAQ",
+        faqTitle: "Häufige Fragen",
         faqQ1: "Ist 86400 Chronos auf Android kostenlos nutzbar?",
         faqA1: "Ja. 86400 Chronos kann kostenlos auf Android heruntergeladen werden — mit optionalen, per Belohnung freischaltbaren Themes und dem einmaligen Elegance Unlock Pass.",
         faqQ2: "Funktioniert 86400 Chronos offline als Tischuhr?",
@@ -1161,7 +1162,7 @@
         linkPrivacy: "Confidentialité",
         linkTerms: "Conditions",
         linkLegal: "Mentions légales",
-        faqTitle: "FAQ",
+        faqTitle: "Questions fréquentes",
         faqQ1: "86400 Chronos est-il gratuit sur Android ?",
         faqA1: "Oui. 86400 Chronos est gratuit au téléchargement sur Android, avec des thèmes déblocables par récompense et un pass unique Elegance Unlock en option.",
         faqQ2: "86400 Chronos fonctionne-t-il hors ligne comme horloge de bureau ?",
@@ -1215,7 +1216,7 @@
         linkPrivacy: "Privacidad",
         linkTerms: "Términos",
         linkLegal: "Aviso legal",
-        faqTitle: "FAQ",
+        faqTitle: "Preguntas frecuentes",
         faqQ1: "¿Es gratis usar 86400 Chronos en Android?",
         faqA1: "Sí. 86400 Chronos se puede descargar gratis en Android, con temas opcionales desbloqueables mediante recompensa y un pase único Elegance Unlock.",
         faqQ2: "¿Funciona 86400 Chronos sin conexión como reloj de escritorio?",
@@ -1269,7 +1270,7 @@
         linkPrivacy: "Privacidade",
         linkTerms: "Termos",
         linkLegal: "Aviso legal",
-        faqTitle: "FAQ",
+        faqTitle: "Perguntas frequentes",
         faqQ1: "O 86400 Chronos é gratuito no Android?",
         faqA1: "Sim. O 86400 Chronos pode ser baixado gratuitamente no Android, com temas opcionais desbloqueáveis por recompensa e o passe único Elegance Unlock.",
         faqQ2: "O 86400 Chronos funciona offline como relógio de mesa?",
@@ -1323,6 +1324,23 @@
       var langBtns = document.querySelectorAll(".lang-btn");
       for (var j = 0; j < langBtns.length; j++) {
         langBtns[j].classList.toggle("active", langBtns[j].getAttribute("data-lang") === lang);
+      }
+      var faqSec = document.getElementById("bonsaiFaqSection");
+      if (faqSec && dict.faqTitle) faqSec.setAttribute("aria-label", dict.faqTitle);
+      var faqLd = document.getElementById("faqJsonLd");
+      if (faqLd && dict.faqQ1) {
+        try {
+          faqLd.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "inLanguage": lang,
+            "mainEntity": [
+              { "@type": "Question", "name": dict.faqQ1, "acceptedAnswer": { "@type": "Answer", "text": dict.faqA1 } },
+              { "@type": "Question", "name": dict.faqQ2, "acceptedAnswer": { "@type": "Answer", "text": dict.faqA2 } },
+              { "@type": "Question", "name": dict.faqQ3, "acceptedAnswer": { "@type": "Answer", "text": dict.faqA3 } }
+            ]
+          });
+        } catch (e) {}
       }
       updateActiveMatText();
     }
