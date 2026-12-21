@@ -711,11 +711,26 @@
       flex-shrink: 0;
     }
     .bonsai-faq-item[open] summary::after { content: "−"; }
+    .bonsai-faq-item summary {
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
     .bonsai-faq-item p {
       margin: 10px 0 4px;
       font-size: 0.9rem;
       line-height: 1.75;
       opacity: 0.85;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+    html[lang="ja"] .bonsai-faq-item summary,
+    html[lang="ja"] .bonsai-faq-item p {
+      word-break: auto-phrase;
+      line-break: strict;
+    }
+    html:not([lang="ja"]) .bonsai-faq-item summary,
+    html:not([lang="ja"]) .bonsai-faq-item p {
+      hyphens: auto;
     }
   </style>
 
@@ -899,18 +914,18 @@
 
   
   <section class="bonsai-faq-wrap" aria-label="FAQ">
-    <h2 class="bonsai-faq-title">FAQ</h2>
+    <h2 class="bonsai-faq-title" data-i18n="faqTitle">FAQ</h2>
     <details class="bonsai-faq-item">
-      <summary>Is 86400 Chronos free to use on Android?</summary>
-      <p>Yes. 86400 Chronos is free to download on Android with optional reward-unlocked themes and a one-time Elegance Unlock pass.</p>
+      <summary data-i18n="faqQ1">86400 Chronos は Android で無料で使えますか？</summary>
+      <p data-i18n="faqA1">はい。86400 Chronos は Android で基本無料でお使いいただけます。広告視聴による48時間トライアルや、買い切りの Elegance Unlock パスも任意でご利用いただけます。</p>
     </details>
     <details class="bonsai-faq-item">
-      <summary>Does 86400 Chronos work offline as a desk clock?</summary>
-      <p>Yes. The 24-hour hourglass physics simulation and ambient desk clock work offline with screen keep-awake support.</p>
+      <summary data-i18n="faqQ2">オフラインでもデスククロックとして動作しますか？</summary>
+      <p data-i18n="faqA2">はい。24時間砂時計の物理シミュレーションと常時表示デスククロックは、画面スリープ防止機能を含めオフラインで動作します。</p>
     </details>
     <details class="bonsai-faq-item">
-      <summary>How can I join the 86400 Chronos closed test?</summary>
-      <p>Join the official BONSAI PROJECT Google Group first, then open the Google Play closed-test opt-in link to install.</p>
+      <summary data-i18n="faqQ3">86400 Chronos のクローズドテストにはどう参加できますか？</summary>
+      <p data-i18n="faqA3">まず STEP 1 の BONSAI PROJECT 公式 Google グループに参加し、続けて STEP 2 の Google Play クローズドテスト参加リンクからインストールしてください。</p>
     </details>
   </section>
 <footer>
@@ -924,6 +939,7 @@
           <a href="https://mizotan.github.io/bonsaiproject/" data-i18n="linkPortal">盆栽企画 公式ポータル</a>
           <a href="https://mizotan.github.io/privacypolicy/" data-i18n="linkPrivacy">プライバシーポリシー</a>
           <a href="https://mizotan.github.io/terms/" data-i18n="linkTerms">利用規約</a>
+          <a href="https://mizotan.github.io/bonsaiproject/legal.html" data-i18n="linkLegal">特商法表記・法務情報</a>
           <a href="mailto:bonsai.project.2026@gmail.com">CONTACT</a>
         </div>
       </div>
@@ -982,6 +998,14 @@
         linkPortal: "盆栽企画 公式ポータル",
         linkPrivacy: "プライバシーポリシー",
         linkTerms: "利用規約",
+        linkLegal: "特商法表記・法務情報",
+        faqTitle: "FAQ",
+        faqQ1: "86400 Chronos は Android で無料で使えますか？",
+        faqA1: "はい。86400 Chronos は Android で基本無料でお使いいただけます。広告視聴による48時間トライアルや、買い切りの Elegance Unlock パスも任意でご利用いただけます。",
+        faqQ2: "オフラインでもデスククロックとして動作しますか？",
+        faqA2: "はい。24時間砂時計の物理シミュレーションと常時表示デスククロックは、画面スリープ防止機能を含めオフラインで動作します。",
+        faqQ3: "86400 Chronos のクローズドテストにはどう参加できますか？",
+        faqA3: "まず STEP 1 の BONSAI PROJECT 公式 Google グループに参加し、続けて STEP 2 の Google Play クローズドテスト参加リンクからインストールしてください。",
         mat: {
           cosmos: "星屑と深宇宙の星雲が静かに降り積もる、<br>深淵の宇宙砂時計。",
           mercury: "鏡面のように周囲を映す液体水銀が、<br>重厚な雫となって時を刻む。",
@@ -1028,6 +1052,14 @@
         linkPortal: "Official Portal",
         linkPrivacy: "Privacy Policy",
         linkTerms: "Terms of Service",
+        linkLegal: "Legal Notice",
+        faqTitle: "FAQ",
+        faqQ1: "Is 86400 Chronos free to use on Android?",
+        faqA1: "Yes. 86400 Chronos is free to download on Android with optional reward-unlocked themes and a one-time Elegance Unlock pass.",
+        faqQ2: "Does 86400 Chronos work offline as a desk clock?",
+        faqA2: "Yes. The 24-hour hourglass physics simulation and ambient desk clock work offline with screen keep-awake support.",
+        faqQ3: "How can I join the 86400 Chronos closed test?",
+        faqA3: "Join the official BONSAI PROJECT Google Group first, then open the Google Play closed-test opt-in link to install.",
         mat: {
           cosmos: "Stardust and deep-space nebulae cascading softly through the glass.",
           mercury: "Mirror-like liquid mercury falling in heavy, luminous metallic drops.",
@@ -1074,6 +1106,14 @@
         linkPortal: "Offizielles Portal",
         linkPrivacy: "Datenschutz",
         linkTerms: "Nutzungsbedingungen",
+        linkLegal: "Rechtliche Hinweise",
+        faqTitle: "FAQ",
+        faqQ1: "Ist 86400 Chronos auf Android kostenlos nutzbar?",
+        faqA1: "Ja. 86400 Chronos kann kostenlos auf Android heruntergeladen werden — mit optionalen, per Belohnung freischaltbaren Themes und dem einmaligen Elegance Unlock Pass.",
+        faqQ2: "Funktioniert 86400 Chronos offline als Tischuhr?",
+        faqA2: "Ja. Die 24-Stunden-Sanduhr-Physiksimulation und die Ambient-Tischuhr funktionieren vollständig offline inklusive Aktivhaltefunktion für das Display.",
+        faqQ3: "Wie kann ich am geschlossenen Test von 86400 Chronos teilnehmen?",
+        faqA3: "Tritt zuerst der offiziellen BONSAI PROJECT Google-Gruppe bei und öffne anschließend den Opt-in-Link für den geschlossenen Google-Play-Test zur Installation.",
         mat: {
           cosmos: "Sternenstaub und tiefe Weltraumnebel rieseln lautlos durch das Glas.",
           mercury: "Spiegelndes flüssiges Quecksilber fällt in schweren, glänzenden Tropfen.",
@@ -1120,6 +1160,14 @@
         linkPortal: "Portail Officiel",
         linkPrivacy: "Confidentialité",
         linkTerms: "Conditions",
+        linkLegal: "Mentions légales",
+        faqTitle: "FAQ",
+        faqQ1: "86400 Chronos est-il gratuit sur Android ?",
+        faqA1: "Oui. 86400 Chronos est gratuit au téléchargement sur Android, avec des thèmes déblocables par récompense et un pass unique Elegance Unlock en option.",
+        faqQ2: "86400 Chronos fonctionne-t-il hors ligne comme horloge de bureau ?",
+        faqA2: "Oui. La simulation physique du sablier 24 heures et l'horloge de bureau fonctionnent hors ligne avec le maintien de l'écran allumé.",
+        faqQ3: "Comment rejoindre le test fermé de 86400 Chronos ?",
+        faqA3: "Rejoignez d'abord le groupe Google officiel de BONSAI PROJECT, puis ouvrez le lien d'inscription au test fermé Google Play pour installer l'application.",
         mat: {
           cosmos: "Poussière d'étoiles et nébuleuses profondes s'écoulant en silence.",
           mercury: "Mercure liquide à reflets miroir tombant en gouttes denses.",
@@ -1166,6 +1214,14 @@
         linkPortal: "Portal Oficial",
         linkPrivacy: "Privacidad",
         linkTerms: "Términos",
+        linkLegal: "Aviso legal",
+        faqTitle: "FAQ",
+        faqQ1: "¿Es gratis usar 86400 Chronos en Android?",
+        faqA1: "Sí. 86400 Chronos se puede descargar gratis en Android, con temas opcionales desbloqueables mediante recompensa y un pase único Elegance Unlock.",
+        faqQ2: "¿Funciona 86400 Chronos sin conexión como reloj de escritorio?",
+        faqA2: "Sí. La simulación física del reloj de arena de 24 horas y el reloj de escritorio funcionan sin conexión, con soporte para mantener la pantalla encendida.",
+        faqQ3: "¿Cómo puedo unirme a la prueba cerrada de 86400 Chronos?",
+        faqA3: "Primero únete al grupo oficial de Google de BONSAI PROJECT y luego abre el enlace de participación en la prueba cerrada de Google Play para instalarla.",
         mat: {
           cosmos: "Polvo estelar y nebulosas profundas cayendo suavemente en el cristal.",
           mercury: "Mercurio líquido con brillo espejo descendiendo en gotas densas.",
@@ -1212,6 +1268,14 @@
         linkPortal: "Portal Oficial",
         linkPrivacy: "Privacidade",
         linkTerms: "Termos",
+        linkLegal: "Aviso legal",
+        faqTitle: "FAQ",
+        faqQ1: "O 86400 Chronos é gratuito no Android?",
+        faqA1: "Sim. O 86400 Chronos pode ser baixado gratuitamente no Android, com temas opcionais desbloqueáveis por recompensa e o passe único Elegance Unlock.",
+        faqQ2: "O 86400 Chronos funciona offline como relógio de mesa?",
+        faqA2: "Sim. A simulação física da ampulheta de 24 horas e o relógio de mesa funcionam offline, com suporte para manter a tela ligada.",
+        faqQ3: "Como posso participar do teste fechado do 86400 Chronos?",
+        faqA3: "Entre primeiro no Grupo do Google oficial do BONSAI PROJECT e depois abra o link de participação do teste fechado no Google Play para instalar.",
         mat: {
           cosmos: "Poeira estelar e nebulosas profundas caindo suavemente no cristal.",
           mercury: "Mercúrio líquido espelhado descendo em gotas metálicas densas.",
